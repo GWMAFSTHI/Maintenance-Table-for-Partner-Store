@@ -464,7 +464,7 @@
 
       <div class="portal-grid">
         <!-- PARTNER PORTAL CARD -->
-        <a id="cardPartner" class="portal-card card-partner" href="partner.html" onclick="return openPortal(event, 'partner')">
+        <a id="cardPartner" class="portal-card card-partner" href="./partner.html" onclick="return openPortal(event, 'partner')">
           <div>
             <div class="card-top">
               <div class="card-icon" aria-hidden="true">
@@ -489,7 +489,7 @@
         </a>
 
         <!-- CUSTOMER PORTAL CARD -->
-        <a id="cardCustomer" class="portal-card card-customer" href="customer.html" onclick="return openPortal(event, 'customer')">
+        <a id="cardCustomer" class="portal-card card-customer" href="./customer.html" onclick="return openPortal(event, 'customer')">
           <div>
             <div class="card-top">
               <div class="card-icon" aria-hidden="true">
@@ -557,12 +557,18 @@
       return path;
     }
 
+    const resolvedPaths = { partner: null, customer: null };
+
     async function resolveTargetPath(portalType) {
+      if (resolvedPaths[portalType]) {
+        return buildTargetUrl(resolvedPaths[portalType]);
+      }
       const candidates = PORTAL_TARGETS[portalType] || [];
       if (!candidates.length) return '#';
 
       /* If opened locally via file://, navigate directly to primary filename */
       if (window.location.protocol === 'file:') {
+        resolvedPaths[portalType] = candidates[0];
         return buildTargetUrl(candidates[0]);
       }
 
@@ -570,22 +576,45 @@
       for (let i = 0; i < candidates.length; i++) {
         try {
           const res = await fetch(candidates[i], { method: 'HEAD', cache: 'no-store' });
-          if (res.ok) return buildTargetUrl(candidates[i]);
+          if (res.ok) {
+            resolvedPaths[portalType] = candidates[i];
+            return buildTargetUrl(candidates[i]);
+          }
         } catch (e) {}
       }
+      resolvedPaths[portalType] = candidates[0];
       return buildTargetUrl(candidates[0]);
     }
 
     let navigating = false;
+
+    /* Reset navigation lock whenever the page is restored from browser Back/Forward Cache (bfcache) */
+    function resetNavigationState() {
+      navigating = false;
+    }
+    window.addEventListener('pageshow', resetNavigationState);
+    window.addEventListener('pagehide', resetNavigationState);
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'visible') resetNavigationState();
+    });
+
     async function openPortal(ev, portalType) {
+      /* Allow Ctrl/Cmd/Shift/Middle-click to open in new tab normally */
+      if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button === 1)) {
+        return true;
+      }
       if (ev) ev.preventDefault();
       if (navigating) return false;
       navigating = true;
+
+      /* Safety fallback so the lock can never get permanently stuck */
+      const unlockTimer = setTimeout(resetNavigationState, 2500);
 
       try {
         const dest = await resolveTargetPath(portalType);
         window.location.href = dest;
       } catch (e) {
+        clearTimeout(unlockTimer);
         navigating = false;
         showToast('ไม่พบไฟล์หน้าปลายทาง กรุณาตรวจสอบชื่อไฟล์ partner.html / customer.html');
       }
