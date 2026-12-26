@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GWM ตารางบำรุงรักษาตามระยะทาง / Maintenance Table Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gwm-red: #E61F18;
+      --gwm-red-dark: #C41610;
+      --gwm-red-soft: #FFF5F5;
+      --gwm-red-border: #FECACA;
+      --partner-dark: #1F2937;
+      --partner-darker: #111827;
+      --partner-soft: #F1F5F9;
+      --bg: #F3F5F8;
+      --surface: #FFFFFF;
+      --border: #E5E7EB;
+      --border-strong: #CBD5E1;
+      --text: #111827;
+      --text-sub: #4B5563;
+      --text-muted: #6B7280;
+      --font: 'IBM Plex Sans Thai', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--surface);
+      border-top: 3px solid var(--gwm-red);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .gwm-logo-svg {
+      display: block;
+      height: 27px;
+      width: auto;
+      color: var(--gwm-red);
+      flex-shrink: 0;
+    }
+    .brand-divider {
+      width: 1px;
+      height: 28px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+    .brand-titles { min-width: 0; }
+    .brand-text-th {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-text-en {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+    .portal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #F8FAFC;
+      color: #334155;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .portal-badge.live {
+      background: #ECFDF5;
+      color: #047857;
+      border-color: #A7F3D0;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px 56px;
+    }
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gwm-red);
+      background: var(--gwm-red-soft);
+      border: 1px solid var(--gwm-red-border);
+      padding: 4px 13px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Brand Color Ribbon */
+    .brand-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: 'Inter', var(--font);
+      font-size: 11px;
+      font-weight: 700;
+      color: #374151;
+      letter-spacing: 0.04em;
+    }
+    .brand-chip i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Portal Selection Grid */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .portal-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 26px 24px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .portal-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--card-color);
+    }
+    .portal-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-color);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.11);
+    }
+    .portal-card:focus-visible {
+      outline: 3px solid var(--card-color);
+      outline-offset: 2px;
+    }
+
+    .card-partner {
+      --card-color: var(--partner-dark);
+      --card-hover: var(--partner-darker);
+      --card-soft: var(--partner-soft);
+      --card-tag-bg: #1F2937;
+      --card-tag-text: #FFFFFF;
+    }
+    .card-customer {
+      --card-color: var(--gwm-red);
+      --card-hover: var(--gwm-red-dark);
+      --card-soft: var(--gwm-red-soft);
+      --card-tag-bg: var(--gwm-red);
+      --card-tag-text: #FFFFFF;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--card-soft);
+      color: var(--card-color);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .card-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+    .card-tag {
+      font-family: 'Inter', var(--font);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--card-tag-bg);
+      color: var(--card-tag-text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .card-subtitle {
+      margin: 0 0 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .feature-list {
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+    .check-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--card-soft);
+      color: var(--card-color);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .card-cta {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 11px;
+      background: var(--card-color);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+    .portal-card:hover .card-cta {
+      background: var(--card-hover);
+    }
+    .card-cta .arrow {
+      transition: transform 0.16s ease;
+    }
+    .portal-card:hover .card-cta .arrow {
+      transform: translateX(3px);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 0 20px 26px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 10px);
+      background: #111827;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      z-index: 100;
+      opacity: 0;
+      transition: all 0.2s;
+      pointer-events: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 760px) {
+      .topbar-inner { padding: 10px 14px; }
+      .gwm-logo-svg { height: 22px; }
+      .brand-divider { height: 20px; }
+      .brand-text-th { font-size: 13px; }
+      .brand-text-en { display: none; }
+      .portal-badge { padding: 4px 9px; font-size: 10.5px; }
+
+      main { padding: 24px 14px 36px; align-items: flex-start; }
+      .hero { margin-bottom: 20px; }
+      .hero h1 { font-size: 21px; }
+      .hero p { font-size: 13px; }
+
+      .portal-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .portal-card { padding: 20px 18px 18px; border-radius: 15px; }
+      .card-icon { width: 44px; height: 44px; border-radius: 12px; }
+      .card-icon svg { width: 22px; height: 22px; }
+      .card-title { font-size: 18px; }
+      .feature-list { margin-bottom: 18px; gap: 7px; }
+      .feature-list li { font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-left">
+        <!-- Official GWM Red Oval Emblem + Wordmark SVG -->
+        <svg class="gwm-logo-svg" viewBox="0 0 268 66" xmlns="http://www.w3.org/2000/svg" aria-label="GWM">
+          <ellipse cx="46" cy="33" rx="43.5" ry="27.5" fill="none" stroke="currentColor" stroke-width="2.4" />
+          <ellipse cx="46" cy="33" rx="37.5" ry="22.5" fill="none" stroke="currentColor" stroke-width="3.2" />
+          <path fill="currentColor" d="M 44.5 15.5 L 30.5 23.8 L 30.5 34.5 C 30.5 41.2 23.5 43.2 18.0 41.0 C 13.5 39.2 10.8 35.2 10.2 29.5 C 9.8 39.5 16.5 48.8 30.5 51.0 C 37.5 52.0 42.5 50.2 44.5 47.0 Z" />
+          <path fill="currentColor" d="M 47.5 15.5 L 61.5 23.8 L 61.5 34.5 C 61.5 41.2 68.5 43.2 74.0 41.0 C 78.5 39.2 81.2 35.2 81.8 29.5 C 82.2 39.5 75.5 48.8 61.5 51.0 C 54.5 52.0 49.5 50.2 47.5 47.0 Z" />
+          <path fill="currentColor" d="M 146 22.5 L 146 18.5 C 146 16.2 143.5 15 139 15 L 116 15 C 107.5 15 104 20.5 104 33 C 104 45.5 107.5 51 116 51 L 142 51 C 145 51 147 49 147 46 L 147 30 L 125 30 L 125 37 L 139 37 L 139 43.5 L 118 43.5 C 113.5 43.5 112 40.5 112 33 C 112 25.5 113.5 22.5 118 22.5 Z" />
+          <path fill="currentColor" d="M 153 15 L 161.5 15 L 169 41 L 176.5 15 L 184 15 L 191.5 41 L 199 15 L 207.5 15 L 196.5 51 L 187.5 51 L 180.25 27.5 L 173 51 L 164 51 Z" />
+          <path fill="currentColor" d="M 214 51 L 214 15 L 224.5 15 L 238 38.5 L 251.5 15 L 262 15 L 262 51 L 254 51 L 254 26.5 L 241.5 47.5 L 234.5 47.5 L 222 26.5 L 222 51 Z" />
+        </svg>
+        <div class="brand-divider"></div>
+        <div class="brand-titles">
+          <div class="brand-text-th">ตารางบำรุงรักษาตามระยะทาง</div>
+          <div class="brand-text-en">GWM Maintenance Table Portal</div>
+        </div>
+      </div>
+
+      <span id="statusBadge" class="portal-badge">
+        <span class="dot"></span>
+        <span id="statusText">GWM Thailand</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- MAIN PORTAL SELECTOR -->
+  <main>
+    <div class="container">
+      <div class="hero">
+        <div class="hero-eyebrow">GWM THAILAND AFTERSALES</div>
+        <h1>เลือกรูปแบบการเข้าใช้งาน</h1>
+        <p>กรุณาเลือกหน้าตารางบำรุงรักษาตามระยะทางที่ต้องการใช้งานสำหรับพาร์ทเนอร์สโตร์หรือลูกค้า</p>
+        <div class="brand-strip" aria-label="Supported GWM Brands">
+          <span class="brand-chip"><i style="background:#1F3864;"></i>HAVAL</span>
+          <span class="brand-chip"><i style="background:#42A39E;"></i>ORA</span>
+          <span class="brand-chip"><i style="background:#A68310;"></i>TANK</span>
+          <span class="brand-chip"><i style="background:#ABA399;"></i>WEY</span>
+          <span class="brand-chip"><i style="background:#747A83;"></i>POER</span>
+        </div>
+      </div>
+
+      <div class="portal-grid">
+        <!-- PARTNER PORTAL CARD -->
+        <a id="cardPartner" class="portal-card card-partner" href="./partner.html" onclick="return openPortal(event, 'partner')">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+              </div>
+              <span class="card-tag">Partner Store</span>
+            </div>
+            <h2 class="card-title">สำหรับพาร์ทเนอร์สโตร์ (Partner)</h2>
+            <p class="card-subtitle">ตารางบำรุงรักษาพร้อมเบอร์อะไหล่ รอบการเปลี่ยน และรายการตรวจสอบมาตรฐานศูนย์บริการ</p>
+            <ul class="feature-list">
+              <li><span class="check-dot">✓</span><span>แสดงเบอร์อะไหล่ (Part Number) คลิกเพื่อคัดลอกรหัสไปใช้งานได้ทันที</span></li>
+              <li><span class="check-dot">✓</span><span>แสดงจุดรอบเปลี่ยนอะไหล่ (•) จำนวนที่ใช้ และรายการตรวจสอบ (Check-up)</span></li>
+              <li><span class="check-dot">✓</span><span>ดาวน์โหลด PDF (1 หน้า A4) แยกรายรุ่น หรือรวมทุกรุ่น (.PDF / .ZIP)</span></li>
+            </ul>
+          </div>
+          <div class="card-cta">
+            <span>เข้าใช้งานแบบ Partner</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <!-- CUSTOMER PORTAL CARD -->
+        <a id="cardCustomer" class="portal-card card-customer" href="./customer.html" onclick="return openPortal(event, 'customer')">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                  <circle cx="7" cy="17" r="2"/>
+                  <path d="M9 17h6"/>
+                  <circle cx="17" cy="17" r="2"/>
+                </svg>
+              </div>
+              <span class="card-tag">Customer</span>
+            </div>
+            <h2 class="card-title">สำหรับลูกค้า (Customer)</h2>
+            <p class="card-subtitle">ตรวจสอบประมาณการค่าบำรุงรักษา ค่าอะไหล่ ค่าแรง และรายการตรวจเช็กตามระยะทาง</p>
+            <ul class="feature-list">
+              <li><span class="check-dot">✓</span><span>แสดงราคาอะไหล่ ค่าแรง และยอดรวมค่าบำรุงรักษาในแต่ละระยะชัดเจน</span></li>
+              <li><span class="check-dot">✓</span><span>อ่านง่ายบนมือถือทั้งแบบการ์ดรายระยะ และแบบตารางรวมทั้งหมด</span></li>
+              <li><span class="check-dot">✓</span><span>ดาวน์โหลดตารางราคา PDF (1 หน้า A4) หรือส่งลิงก์ต่อให้ลูกค้าได้ทันที</span></li>
+            </ul>
+          </div>
+          <div class="card-cta">
+            <span>เข้าใช้งานแบบ Customer</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footerNote">
+    GWM Thailand Aftersales • ข้อมูลตารางบำรุงรักษาตามระยะทางมาตรฐาน
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =========================================================================
+       PORTAL FILE TARGETS (เรียงลำดับไฟล์ที่จะค้นหาอัตโนมัติบน GitHub Pages)
+       ========================================================================= */
+    const PORTAL_TARGETS = {
+      partner: ['./partner.html', './gwm_partner_portal-v2.html', './gwm_partner_portal.html'],
+      customer: ['./customer.html', './gwm_customer_portal-v5.html', './gwm_customer_portal.html']
+    };
+
+    const DB_KEY = 'GWM_MAINTENANCE_DB_V2';
+    const AMP = String.fromCharCode(38);
+    const REMOTE_PULL_URL =
+      'https://defaulte44e666ccaa74db8a603f27d017cf5.f8.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/27dd6987f3ec42b7903cf0353e0ba527/triggers/manual/paths/invoke?' +
+      ['api-version=1', 'sp=%2Ftriggers%2Fmanual%2Frun', 'sv=1.0', 'sig=WHn0gLyL69u_qs5aC5b36smm4Xl0jeUgvlvvL1t9m-E'].join(AMP);
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(function() { el.classList.remove('show'); }, 3200);
+    }
+
+    function buildTargetUrl(path) {
+      try {
+        const current = new URL(window.location.href);
+        const sub = current.searchParams.get('submodel');
+        if (sub) return path + '?submodel=' + encodeURIComponent(sub);
+      } catch (e) {}
+      return path;
+    }
+
+    const resolvedPaths = { partner: null, customer: null };
+
+    async function resolveTargetPath(portalType) {
+      if (resolvedPaths[portalType]) {
+        return buildTargetUrl(resolvedPaths[portalType]);
+      }
+      const candidates = PORTAL_TARGETS[portalType] || [];
+      if (!candidates.length) return '#';
+
+      /* If opened locally via file://, navigate directly to primary filename */
+      if (window.location.protocol === 'file:') {
+        resolvedPaths[portalType] = candidates[0];
+        return buildTargetUrl(candidates[0]);
+      }
+
+      /* On GitHub Pages / HTTP(S), check which filename exists to prevent 404 */
+      for (let i = 0; i < candidates.length; i++) {
+        try {
+          const res = await fetch(candidates[i], { method: 'HEAD', cache: 'no-store' });
+          if (res.ok) {
+            resolvedPaths[portalType] = candidates[i];
+            return buildTargetUrl(candidates[i]);
+          }
+        } catch (e) {}
+      }
+      resolvedPaths[portalType] = candidates[0];
+      return buildTargetUrl(candidates[0]);
+    }
+
+    let navigating = false;
+
+    /* Reset navigation lock whenever the page is restored from browser Back/Forward Cache (bfcache) */
+    function resetNavigationState() {
+      navigating = false;
+    }
+    window.addEventListener('pageshow', resetNavigationState);
+    window.addEventListener('pagehide', resetNavigationState);
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'visible') resetNavigationState();
+    });
+
+    async function openPortal(ev, portalType) {
+      /* Allow Ctrl/Cmd/Shift/Middle-click to open in new tab normally */
+      if (ev && (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button === 1)) {
+        return true;
+      }
+      if (ev) ev.preventDefault();
+      if (navigating) return false;
+      navigating = true;
+
+      /* Safety fallback so the lock can never get permanently stuck */
+      const unlockTimer = setTimeout(resetNavigationState, 2500);
+
+      try {
+        const dest = await resolveTargetPath(portalType);
+        window.location.href = dest;
+      } catch (e) {
+        clearTimeout(unlockTimer);
+        navigating = false;
+        showToast('ไม่พบไฟล์หน้าปลายทาง กรุณาตรวจสอบชื่อไฟล์ partner.html / customer.html');
+      }
+      return false;
+    }
+
+    /* Optional lightweight status refresh from cache or SharePoint (non-blocking) */
+    function applyStatusMeta(db) {
+      if (!db || typeof db !== 'object') return;
+      const visibleCount = Array.isArray(db.subModels)
+        ? db.subModels.filter(function(s) { return s && s.status !== 'draft'; }).length
+        : 0;
+      const badge = document.getElementById('statusBadge');
+      const statusText = document.getElementById('statusText');
+      if (visibleCount > 0 && badge && statusText) {
+        badge.classList.add('live');
+        statusText.textContent = 'พร้อมใช้งาน • ' + visibleCount + ' รุ่นย่อย';
+      }
+      if (db.meta && db.meta.updatedDateTh) {
+        document.getElementById('footerNote').textContent =
+          'GWM Thailand Aftersales • ข้อมูลมาตรฐาน ณ วันที่ ' + db.meta.updatedDateTh;
+      }
+    }
+
+    function decodeB64Utf8(b64) {
+      const clean = String(b64 || '').replace(/\s+/g, '');
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8').decode(bytes).replace(/^\uFEFF+/, '');
+    }
+
+    function decodePayload(raw) {
+      let d = raw;
+      for (let i = 0; i < 5; i++) {
+        if (typeof d === 'string') {
+          const t = d.replace(/^\uFEFF+/, '').trim();
+          if (!t) return null;
+          try { d = JSON.parse(t); continue; } catch (e) {
+            try { d = JSON.parse(decodeB64Utf8(t)); continue; } catch (e2) { return null; }
+          }
+        }
+        if (d && typeof d === 'object' && !Array.isArray(d)) {
+          if (typeof d.$content === 'string') { d = JSON.parse(decodeB64Utf8(d.$content)); continue; }
+          if (d.body !== undefined && !d.brands && !d.subModels) { d = d.body; continue; }
+          if (d.data !== undefined && !d.brands && !d.subModels) { d = d.data; continue; }
+        }
+        break;
+      }
+      return d;
+    }
+
+    async function initPortalSelector() {
+      /* Support direct shortcut ?mode=partner or ?mode=customer */
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const mode = (params.get('mode') || '').toLowerCase();
+        if (mode === 'partner' || mode === 'customer') {
+          openPortal(null, mode);
+          return;
+        }
+      } catch (e) {}
+
+      /* Pre-resolve hrefs on HTTP(S) so right-click / open-in-new-tab also works cleanly */
+      if (window.location.protocol !== 'file:') {
+        resolveTargetPath('partner').then(function(u) {
+          document.getElementById('cardPartner').setAttribute('href', u);
+        });
+        resolveTargetPath('customer').then(function(u) {
+          document.getElementById('cardCustomer').setAttribute('href', u);
+        });
+      }
+
+      /* Read cached info first */
+      try {
+        const cached = localStorage.getItem(DB_KEY);
+        if (cached) applyStatusMeta(JSON.parse(cached));
+      } catch (e) {}
+
+      /* Background warm-up fetch so model count & date stay fresh */
+      try {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const t = ctrl ? setTimeout(function() { ctrl.abort(); }, 10000) : null;
+        const res = await fetch(REMOTE_PULL_URL, ctrl ? { method: 'GET', mode: 'cors', signal: ctrl.signal } : { method: 'GET', mode: 'cors' });
+        if (t) clearTimeout(t);
+        if (!res.ok) return;
+        const decoded = decodePayload(await res.text());
+        if (decoded && decoded.subModels) {
+          applyStatusMeta(decoded);
+        }
+      } catch (e) {}
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPortalSelector);
+    } else {
+      initPortalSelector();
+    }
+  </script>
+</body>
+</html>
