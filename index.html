@@ -3,23 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GWM Partner — ตารางบำรุงรักษาตามระยะทาง / Maintenance Table</title>
+  <title>GWM ตารางบำรุงรักษาตามระยะทาง / Maintenance Table Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&display=swap" rel="stylesheet" />
-  <!-- Direct 1-Click PDF Download Libraries -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* =========================================================================
-       1. PORTAL BASE TOKENS & RESET
-       ========================================================================= */
     :root {
       --gwm-red: #E61F18;
       --gwm-red-dark: #C41610;
       --gwm-red-soft: #FFF5F5;
-      --gwm-red-border: #FCA5A5;
+      --gwm-red-border: #FECACA;
+      --partner-dark: #1F2937;
+      --partner-darker: #111827;
+      --partner-soft: #F1F5F9;
       --bg: #F3F5F8;
       --surface: #FFFFFF;
       --border: #E5E7EB;
@@ -34,205 +30,39 @@
     html, body {
       margin: 0;
       padding: 0;
+      min-height: 100%;
       font-family: var(--font);
       background: var(--bg);
       color: var(--text);
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-    .hidden { display: none !important; }
-    .err-banner {
-      display: none;
-      background: #991B1B;
-      color: #FFFFFF;
-      padding: 10px 16px;
-      font-size: 12.5px;
-      font-weight: 600;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* =========================================================================
-       2. PER-BRAND / PER-MODEL VISUAL THEME ENGINE (DATA-BRAND)
-       ========================================================================= */
-    .a4-sheet[data-brand="haval"],
-    .mobile-card-view[data-brand="haval"] {
-      --t-banner: #1F3864;
-      --t-model-bg: #2B4C7E;
-      --t-model-text: #FFFFFF;
-      --t-mileage-bg: #D9E1F2;
-      --t-mileage-text: #111827;
-      --t-inactive: #8497B0;
-      --t-inactive-border: #7488A3;
-      --t-sum-bg: #FFFFFF;
-      --t-sum-border: #2B4C7E;
-      --t-labor-bg: #F4F7FC;
-      --t-total-bg: #2B4C7E;
-      --t-total-text: #FFFFFF;
-      --t-chk-head-bg: #D9E1F2;
-      --t-chk-head-text: #111827;
-      --t-chk-stripe: #E9EEF7;
-      --t-grid-border: #B8C7E0;
-      --t-hl-head: #1F3864;
-      --t-hl-head-text: #FFFFFF;
-      --t-hl-cell: #E8F0FE;
-      --t-bottom-bar: #1F3864;
-    }
-
-    .a4-sheet[data-brand="ora"],
-    .mobile-card-view[data-brand="ora"] {
-      --t-banner: #42A39E;
-      --t-model-bg: #D9D9D9;
-      --t-model-text: #111827;
-      --t-mileage-bg: #D9D9D9;
-      --t-mileage-text: #111827;
-      --t-inactive: #8497B0;
-      --t-inactive-border: #7488A3;
-      --t-sum-bg: #F5F7F9;
-      --t-sum-border: #42A39E;
-      --t-labor-bg: #EEF1F4;
-      --t-total-bg: #D9D9D9;
-      --t-total-text: #111827;
-      --t-chk-head-bg: #E2E5E8;
-      --t-chk-head-text: #111827;
-      --t-chk-stripe: #ECECEC;
-      --t-grid-border: #C4C9CE;
-      --t-hl-head: #42A39E;
-      --t-hl-head-text: #FFFFFF;
-      --t-hl-cell: #E7F5F4;
-      --t-bottom-bar: #42A39E;
-    }
-
-    .a4-sheet[data-brand="tank"],
-    .mobile-card-view[data-brand="tank"] {
-      --t-banner: #A68310;
-      --t-model-bg: #EFEBE2;
-      --t-model-text: #111827;
-      --t-mileage-bg: #EFEBE2;
-      --t-mileage-text: #111827;
-      --t-inactive: #8497B0;
-      --t-inactive-border: #7488A3;
-      --t-sum-bg: #F8F5EE;
-      --t-sum-border: #A68310;
-      --t-labor-bg: #F3EFE6;
-      --t-total-bg: #E6DFD3;
-      --t-total-text: #111827;
-      --t-chk-head-bg: #EFEBE2;
-      --t-chk-head-text: #111827;
-      --t-chk-stripe: #F2EEE7;
-      --t-grid-border: #D4C8B0;
-      --t-hl-head: #A68310;
-      --t-hl-head-text: #FFFFFF;
-      --t-hl-cell: #FAF5E8;
-      --t-bottom-bar: #A68310;
-    }
-
-    .a4-sheet[data-brand="wey"],
-    .mobile-card-view[data-brand="wey"] {
-      --t-banner: #ABA399;
-      --t-model-bg: #EDE5E2;
-      --t-model-text: #111827;
-      --t-mileage-bg: #EDE5E2;
-      --t-mileage-text: #111827;
-      --t-inactive: #8497B0;
-      --t-inactive-border: #7488A3;
-      --t-sum-bg: #F7F2F0;
-      --t-sum-border: #ABA399;
-      --t-labor-bg: #F2ECE9;
-      --t-total-bg: #E7DDDA;
-      --t-total-text: #111827;
-      --t-chk-head-bg: #EDE5E2;
-      --t-chk-head-text: #111827;
-      --t-chk-stripe: #F2ECE9;
-      --t-grid-border: #CFC5C0;
-      --t-hl-head: #8C8378;
-      --t-hl-head-text: #FFFFFF;
-      --t-hl-cell: #F6F1EF;
-      --t-bottom-bar: #ABA399;
-    }
-
-    .a4-sheet[data-brand="poer"],
-    .mobile-card-view[data-brand="poer"] {
-      --t-banner: #A4A7AC;
-      --t-model-bg: #E5E7EB;
-      --t-model-text: #111827;
-      --t-mileage-bg: #E5E7EB;
-      --t-mileage-text: #111827;
-      --t-inactive: #8497B0;
-      --t-inactive-border: #7488A3;
-      --t-sum-bg: #F3F4F6;
-      --t-sum-border: #7C8189;
-      --t-labor-bg: #ECEEF1;
-      --t-total-bg: #DFE3E8;
-      --t-total-text: #111827;
-      --t-chk-head-bg: #E5E7EB;
-      --t-chk-head-text: #111827;
-      --t-chk-stripe: #EEF0F3;
-      --t-grid-border: #C5CAD2;
-      --t-hl-head: #6B7280;
-      --t-hl-head-text: #FFFFFF;
-      --t-hl-cell: #F1F3F6;
-      --t-bottom-bar: #A4A7AC;
-    }
-
-    .a4-sheet[data-brand="gwm"],
-    .mobile-card-view[data-brand="gwm"] {
-      --t-banner: #E61F18;
-      --t-model-bg: #1F2937;
-      --t-model-text: #FFFFFF;
-      --t-mileage-bg: #F3F4F6;
-      --t-mileage-text: #111827;
-      --t-inactive: #8497B0;
-      --t-inactive-border: #7488A3;
-      --t-sum-bg: #F9FAFB;
-      --t-sum-border: #E61F18;
-      --t-labor-bg: #FFFFFF;
-      --t-total-bg: #FEF2F2;
-      --t-total-text: #991B1B;
-      --t-chk-head-bg: #F3F4F6;
-      --t-chk-head-text: #111827;
-      --t-chk-stripe: #F9FAFB;
-      --t-grid-border: #D1D5DB;
-      --t-hl-head: #E61F18;
-      --t-hl-head-text: #FFFFFF;
-      --t-hl-cell: #FFF5F5;
-      --t-bottom-bar: #E61F18;
-    }
-
-    /* =========================================================================
-       3. TOP NAVIGATION BAR (WHITE + GWM RED #E61F18)
-       ========================================================================= */
+    /* Top Bar */
     .topbar {
       background: var(--surface);
       border-top: 3px solid var(--gwm-red);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
       position: sticky;
       top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
+      z-index: 20;
     }
     .topbar-inner {
-      max-width: 1060px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 10px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0;
-    }
-    .topbar-row1 {
-      width: 100%;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-width: 0;
+      gap: 14px;
     }
     .brand-left {
       display: flex;
       align-items: center;
       gap: 12px;
-      cursor: pointer;
       min-width: 0;
-      flex: 1;
     }
     .gwm-logo-svg {
       display: block;
@@ -247,12 +77,7 @@
       background: var(--border);
       flex-shrink: 0;
     }
-    .brand-titles {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
+    .brand-titles { min-width: 0; }
     .brand-text-th {
       font-size: 14.5px;
       font-weight: 700;
@@ -261,63 +86,33 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      display: flex;
-      align-items: center;
     }
     .brand-text-en {
       font-size: 11.5px;
       font-weight: 500;
       color: var(--text-muted);
       line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
-    .partner-pill {
-      display: inline-flex;
-      align-items: center;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      background: #1F2937;
-      color: #FFFFFF;
-      padding: 2px 7px;
-      border-radius: 5px;
-      margin-left: 6px;
-      vertical-align: middle;
-      text-transform: uppercase;
-    }
-
-    .sync-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-    .sync-pill {
+    .portal-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 600;
+      background: #F8FAFC;
+      color: #334155;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .portal-badge.live {
       background: #ECFDF5;
       color: #047857;
-      border: 1px solid #A7F3D0;
-      white-space: nowrap;
+      border-color: #A7F3D0;
     }
-    .sync-pill.loading {
-      background: var(--gwm-red-soft);
-      color: var(--gwm-red);
-      border-color: var(--gwm-red-border);
-    }
-    .sync-pill.offline {
-      background: #FEF3C7;
-      color: #92400E;
-      border-color: #FCD34D;
-    }
-    .sync-dot {
+    .dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
@@ -325,248 +120,23 @@
       flex-shrink: 0;
     }
 
-    .topbar-controls {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid #F1F5F9;
-    }
-    .ctrl-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    /* Main Content */
+    main {
       flex: 1;
-      min-width: 240px;
-    }
-    .ctrl-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      font-family: var(--font);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      transition: all 0.15s;
-      white-space: nowrap;
-    }
-    .btn:hover { background: #F9FAFB; border-color: #9CA3AF; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-icon { padding: 6px 9px; color: var(--text-sub); min-width: 32px; height: 32px; }
-    .btn-icon:hover { color: var(--gwm-red); border-color: var(--gwm-red-border); background: var(--gwm-red-soft); }
-    .btn-red {
-      background: var(--gwm-red);
-      border-color: var(--gwm-red);
-      color: #FFFFFF;
-      font-weight: 700;
-      box-shadow: 0 2px 8px rgba(230, 31, 24, 0.22);
-    }
-    .btn-red:hover { background: var(--gwm-red-dark); border-color: var(--gwm-red-dark); }
-    .quick-select {
-      font-family: var(--font);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 7px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      flex: 1;
-      min-width: 180px;
-      max-width: 340px;
-      height: 34px;
-      outline: none;
-    }
-    .quick-select:focus {
-      border-color: var(--gwm-red);
-      box-shadow: 0 0 0 2px rgba(230, 31, 24, 0.14);
-    }
-    .spinner {
-      width: 13px;
-      height: 13px;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      border-top-color: #FFFFFF;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      display: inline-block;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .btn-dark {
-      background: #1F2937;
-      border-color: #1F2937;
-      color: #FFFFFF;
-      font-weight: 600;
-    }
-    .btn-dark:hover { background: #111827; border-color: #111827; }
-    .hero-actions {
-      margin-top: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      padding: 36px 20px 56px;
     }
-    .btn-hero-all {
-      padding: 10px 18px;
-      font-size: 13.5px;
-      border-radius: 10px;
-      gap: 8px;
-    }
-    .hero-count-pill {
-      display: inline-flex;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.22);
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    /* Bulk Download Modal */
-    .bulk-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(2px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 120;
-      padding: 16px;
-    }
-    .bulk-backdrop.open { display: flex; }
-    .bulk-modal {
-      background: #FFFFFF;
-      border-radius: 16px;
+    .container {
       width: 100%;
-      max-width: 500px;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-    .bulk-mhead {
-      padding: 15px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .bulk-mhead h2 { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); }
-    .bulk-mhead p { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
-    .bulk-mbody { padding: 16px 18px; display: grid; gap: 14px; }
-    .bulk-lbl { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 6px; }
-    .bulk-select {
-      width: 100%;
-      font-family: var(--font);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 11px;
-      border: 1.5px solid var(--border-strong);
-      border-radius: 9px;
-      background: #FFFFFF;
-      color: var(--text);
-      outline: none;
-    }
-    .bulk-select:focus { border-color: var(--gwm-red); box-shadow: 0 0 0 2px rgba(230, 31, 24, 0.14); }
-    .bulk-fmt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .bulk-fmt-opt {
-      border: 1.5px solid var(--border);
-      border-radius: 11px;
-      padding: 11px 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      transition: all 0.14s;
-      background: #FFFFFF;
-    }
-    .bulk-fmt-opt:hover { border-color: var(--gwm-red-border); }
-    .bulk-fmt-opt.active {
-      border-color: var(--gwm-red);
-      background: var(--gwm-red-soft);
-      box-shadow: 0 0 0 1px var(--gwm-red);
-    }
-    .bulk-fmt-opt input { margin-top: 2px; accent-color: var(--gwm-red); cursor: pointer; }
-    .bulk-fmt-title { font-size: 12.5px; font-weight: 700; color: var(--text); line-height: 1.25; }
-    .bulk-fmt-desc { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.3; }
-    .bulk-progress-box {
-      background: #F8FAFC;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 13px;
-    }
-    .bulk-prog-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 7px;
-      gap: 8px;
-    }
-    .bulk-prog-track {
-      width: 100%;
-      height: 8px;
-      background: #E2E8F0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .bulk-prog-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--gwm-red), #F97316);
-      border-radius: 999px;
-      transition: width 0.2s ease;
-    }
-    .bulk-prog-sub {
-      margin-top: 6px;
-      font-size: 11.5px;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .bulk-mfoot {
-      padding: 12px 18px;
-      border-top: 1px solid var(--border);
-      background: #F9FAFB;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-    @media (max-width: 520px) {
-      .bulk-fmt-grid { grid-template-columns: 1fr; }
-    }
-
-    /* =========================================================================
-       4. VIEW 1: 3-STEP VEHICLE SELECTOR LANDING PAGE
-       ========================================================================= */
-    .landing-wrap {
-      max-width: 980px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 36px 18px 60px;
     }
-    .hero { text-align: center; margin-bottom: 26px; }
+    .hero {
+      text-align: center;
+      margin-bottom: 30px;
+    }
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
@@ -577,464 +147,223 @@
       text-transform: uppercase;
       color: var(--gwm-red);
       background: var(--gwm-red-soft);
-      border: 1px solid #FECACA;
-      padding: 4px 12px;
+      border: 1px solid var(--gwm-red-border);
+      padding: 4px 13px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .hero h1 { margin: 0 0 8px; font-size: 25px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
-    .hero p { margin: 0; font-size: 13.5px; color: var(--text-muted); }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
 
-    .selector-card {
+    /* Brand Color Ribbon */
+    .brand-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 4px 20px rgba(17, 24, 39, 0.04);
-    }
-    .step-section + .step-section {
-      margin-top: 22px;
-      padding-top: 20px;
-      border-top: 1px solid #F1F5F9;
-    }
-    .step-head { display: flex; align-items: center; gap: 10px; margin-bottom: 13px; }
-    .step-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--gwm-red);
-      color: #FFF;
-      font-size: 12px;
+      font-family: 'Inter', var(--font);
+      font-size: 11px;
       font-weight: 700;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      color: #374151;
+      letter-spacing: 0.04em;
     }
-    .step-title { font-size: 14.5px; font-weight: 700; color: var(--text); }
-    .step-sub { font-size: 12px; font-weight: 500; color: var(--text-muted); margin-left: 4px; }
+    .brand-chip i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
 
-    .card-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; }
-    .card-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .card-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    /* Portal Selection Grid */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
 
-    .pick-card {
-      text-align: left;
-      font-family: var(--font);
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 15px;
-      cursor: pointer;
-      transition: all 0.16s;
+    .portal-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
-      position: relative;
+      text-decoration: none;
+      color: inherit;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 26px 24px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
       overflow: hidden;
+      cursor: pointer;
     }
-    .pick-card.brand-accent-card::before {
+    .portal-card::before {
       content: '';
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 4px;
-      background: var(--card-accent, #E61F18);
+      height: 5px;
+      background: var(--card-color);
     }
-    .pick-card:hover {
-      border-color: var(--card-accent, var(--gwm-red));
-      background: #FFF;
-      box-shadow: 0 6px 16px rgba(17, 24, 39, 0.08);
-      transform: translateY(-1px);
+    .portal-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-color);
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.11);
     }
-    .pick-card.active {
-      border-color: var(--card-accent, var(--gwm-red));
-      background: #FAFAFB;
-      box-shadow: 0 0 0 1px var(--card-accent, var(--gwm-red));
+    .portal-card:focus-visible {
+      outline: 3px solid var(--card-color);
+      outline-offset: 2px;
     }
-    .pick-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
-    .pick-brand-wrap { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--card-accent, var(--gwm-red));
-      flex-shrink: 0;
-    }
-    .pick-name { font-size: 14.5px; font-weight: 700; color: var(--text); }
-    .pick-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #F3F4F6;
-      color: #4B5563;
-      white-space: nowrap;
-    }
-    .pick-card.active .pick-badge { background: var(--card-accent, var(--gwm-red)); color: #FFF; }
-    .pick-badge.demo { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
-    .pick-desc { font-size: 11.8px; color: var(--text-muted); line-height: 1.4; }
-    .pick-cta { font-size: 11.5px; font-weight: 600; color: var(--gwm-red); margin-top: 2px; }
-    .empty-state {
-      padding: 20px;
-      text-align: center;
-      background: #F9FAFB;
-      border: 1px dashed #D1D5DB;
-      border-radius: 10px;
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-    .landing-footer { text-align: center; margin-top: 18px; font-size: 12px; color: var(--text-muted); }
 
-    /* =========================================================================
-       5. VIEW 2: OFFICIAL 1-PAGE A4 SHEET (DESKTOP, PRINT & PDF SOURCE)
-       ========================================================================= */
-    .mobile-mode-bar, .mobile-card-view, .mobile-swipe-hint { display: none; }
-
-    .table-page-wrap {
-      max-width: 1060px;
-      margin: 18px auto 48px;
-      padding: 0 16px;
+    .card-partner {
+      --card-color: var(--partner-dark);
+      --card-hover: var(--partner-darker);
+      --card-soft: var(--partner-soft);
+      --card-tag-bg: #1F2937;
+      --card-tag-text: #FFFFFF;
     }
-    .a4-sheet {
-      width: 100%;
-      max-width: 1000px;
-      margin: 0 auto;
-      background: #FFFFFF;
-      border: 1px solid var(--t-grid-border);
-      box-shadow: 0 14px 40px rgba(15, 23, 42, 0.13);
+    .card-customer {
+      --card-color: var(--gwm-red);
+      --card-hover: var(--gwm-red-dark);
+      --card-soft: var(--gwm-red-soft);
+      --card-tag-bg: var(--gwm-red);
+      --card-tag-text: #FFFFFF;
+    }
+
+    .card-top {
       display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    /* Top Brand Banner */
-    .sheet-banner {
-      background: var(--t-banner);
-      color: #FFFFFF;
-      padding: 11px 18px;
-      display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
+      margin-bottom: 16px;
+    }
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--card-soft);
+      color: var(--card-color);
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
     }
-    .sheet-logo-svg {
-      display: block;
-      height: 27px;
-      width: auto;
-      color: #FFFFFF;
-      flex-shrink: 0;
+    .card-icon svg {
+      width: 26px;
+      height: 26px;
     }
-    .sheet-title-center {
-      text-align: center;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      color: #FFFFFF;
+    .card-tag {
+      font-family: 'Inter', var(--font);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--card-tag-bg);
+      color: var(--card-tag-text);
+      padding: 4px 10px;
+      border-radius: 999px;
       white-space: nowrap;
     }
-    .sheet-brand-right {
-      width: 110px;
-      flex-shrink: 0;
-    }
 
-    /* Matrix Table */
-    .sheet-body { flex: 1; display: flex; flex-direction: column; }
-    .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-
-    table.mt {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      font-family: var(--font);
-    }
-    table.mt th, table.mt td {
-      border: 1px solid var(--t-grid-border);
-      padding: 4px 4px;
-      vertical-align: middle;
-      line-height: 1.24;
-      word-wrap: break-word;
-    }
-
-    .th-model-block {
-      background: var(--t-model-bg);
-      color: var(--t-model-text);
-      font-size: 17px;
+    .card-title {
+      margin: 0 0 4px;
+      font-size: 20px;
       font-weight: 700;
-      text-align: center;
-      padding: 8px 10px !important;
-      letter-spacing: 0.01em;
-    }
-    .th-sub-band {
-      background: var(--t-mileage-bg);
-      color: var(--t-mileage-text);
-      font-weight: 700;
-      text-align: center;
-    }
-    .th-mileage-title {
-      font-size: 10.5px;
-      padding: 4.5px 6px !important;
+      color: var(--text);
       line-height: 1.3;
     }
-    .th-km-head {
-      font-family: 'Inter', var(--font);
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 4.5px 2px !important;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.12s, color 0.12s;
-    }
-    .th-km-head:hover { filter: brightness(0.95); }
-    .th-km-head.col-hl,
-    .th-col-lbl.col-hl {
-      background: var(--t-hl-head) !important;
-      color: var(--t-hl-head-text) !important;
-    }
-    .th-col-lbl {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 4px 3px !important;
-      white-space: nowrap;
-    }
-
-    /* Parts Rows */
-    .td-no {
-      text-align: center;
-      font-family: 'Inter', var(--font);
-      font-size: 10px;
-      font-weight: 600;
-      color: #111827;
-      background: #FFFFFF;
-      white-space: nowrap;
-    }
-    .td-desc {
-      text-align: left;
-      padding: 3.5px 8px !important;
-      background: #FFFFFF;
-    }
-    .item-th {
-      display: block;
-      font-size: 10.2px;
-      font-weight: 700;
-      color: #111827;
-      line-height: 1.25;
-    }
-    .item-en {
-      display: block;
-      font-size: 9px;
+    .card-subtitle {
+      margin: 0 0 16px;
+      font-size: 13px;
       font-weight: 500;
-      color: #374151;
-      line-height: 1.2;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .feature-list {
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.45;
+    }
+    .check-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--card-soft);
+      color: var(--card-color);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
       margin-top: 1px;
-    }
-    .td-qty {
-      text-align: center;
-      font-family: 'Inter', var(--font);
-      font-size: 10px;
-      font-weight: 600;
-      color: #111827;
-      background: #FFFFFF;
-      white-space: nowrap;
-    }
-    .td-code {
-      text-align: center;
-      font-family: 'Inter', var(--font);
-      font-size: 9.8px;
-      font-weight: 700;
-      color: #111827;
-      background: #FFFFFF;
-      padding: 3.5px 4px !important;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      cursor: pointer;
-      transition: background 0.12s;
-    }
-    .td-code:hover {
-      background: #F1F5F9;
-    }
-    .td-dot {
-      text-align: center;
-      font-family: 'Inter', Arial, sans-serif;
-      font-size: 17px;
-      line-height: 1;
-      font-weight: 700;
-      color: #111827;
-      background: #FFFFFF;
-      padding: 2px 2px !important;
-      user-select: none;
-    }
-    .td-inactive {
-      background: var(--t-inactive) !important;
-      border-color: var(--t-inactive-border) !important;
-    }
-    .td-hl {
-      background: var(--t-hl-cell) !important;
-    }
-
-    /* Summary Rows */
-    tr.row-parts-sum td {
-      background: var(--t-sum-bg);
-      border-top: 1.5px solid var(--t-sum-border) !important;
-      font-size: 10.2px;
-      font-weight: 700;
-      color: #111827;
-      padding: 4.5px 6px !important;
-    }
-    tr.row-labor-hrs td {
-      background: var(--t-labor-bg);
-      font-size: 10px;
-      font-weight: 600;
-      color: #111827;
-      padding: 4px 6px !important;
-    }
-    tr.row-labor-cost td {
-      background: var(--t-labor-bg);
-      font-size: 10.2px;
-      font-weight: 700;
-      color: #111827;
-      padding: 4px 6px !important;
-    }
-    tr.row-sum-total td {
-      background: var(--t-total-bg);
-      color: var(--t-total-text);
-      font-size: 10.8px;
+      font-size: 11px;
       font-weight: 800;
-      padding: 5.5px 6px !important;
-      line-height: 1.28;
-    }
-    .sum-lbl {
-      text-align: right !important;
-      padding-right: 10px !important;
-    }
-    .sum-val {
-      text-align: right !important;
-      padding-right: 6px !important;
-      font-family: 'Inter', var(--font);
-      white-space: nowrap;
     }
 
-    /* Check-up Items Section */
-    tr.row-chk-header td {
-      background: var(--t-chk-head-bg);
-      color: var(--t-chk-head-text);
-      padding: 5px 8px !important;
-      border-top: 1.2px solid var(--t-grid-border) !important;
-    }
-    .chk-header-text {
-      font-size: 10.5px;
+    .card-cta {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 11px;
+      background: var(--card-color);
+      color: #FFFFFF;
+      font-size: 14px;
       font-weight: 700;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-      text-align: center;
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease;
     }
-    .td-chk-no {
-      text-align: center;
-      font-family: 'Inter', var(--font);
-      font-size: 9.8px;
-      font-weight: 600;
-      color: #111827;
-      background: #FFFFFF;
-      padding: 3px 2px !important;
+    .portal-card:hover .card-cta {
+      background: var(--card-hover);
     }
-    .td-chk-desc {
-      color: #111827;
-      font-size: 9.6px;
-      font-weight: 600;
-      text-align: right;
-      padding: 3px 9px !important;
-      background: #FFFFFF;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .card-cta .arrow {
+      transition: transform 0.16s ease;
     }
-    .td-chk-val {
-      color: #111827;
-      font-family: 'Inter', var(--font);
-      font-size: 9.8px;
-      font-weight: 700;
-      text-align: center;
-      background: #FFFFFF;
-      padding: 3px 2px !important;
+    .portal-card:hover .card-cta .arrow {
+      transform: translateX(3px);
     }
-    tr.chk-row-stripe td.td-chk-no,
-    tr.chk-row-stripe td.td-chk-desc,
-    tr.chk-row-stripe td.td-chk-val,
-    tr.chk-row-stripe td.td-span-note {
-      background: var(--t-chk-stripe);
-    }
-    .td-span-note {
-      text-align: center;
-      padding: 3.5px 8px !important;
-      background: #FFFFFF;
-      color: #111827;
-    }
-    .span-th { display: block; font-size: 9.5px; font-weight: 700; line-height: 1.24; }
-    .span-en { display: block; font-size: 8.6px; font-weight: 500; color: #374151; line-height: 1.2; }
 
-    /* Automatic Density Scaling for 1-Page A4 Fit */
-    .a4-sheet.dense table.mt th,
-    .a4-sheet.dense table.mt td { padding: 2.8px 4px; }
-    .a4-sheet.dense .td-desc { padding: 2.6px 7px !important; }
-    .a4-sheet.dense .item-th { font-size: 9.6px; line-height: 1.2; }
-    .a4-sheet.dense .item-en { font-size: 8.4px; line-height: 1.15; }
-    .a4-sheet.dense .td-chk-desc { padding: 2.2px 8px !important; font-size: 9.2px; }
-    .a4-sheet.dense .td-chk-no,
-    .a4-sheet.dense .td-chk-val { padding: 2.2px 2px !important; font-size: 9.2px; }
-
-    .a4-sheet.ultra-dense table.mt th,
-    .a4-sheet.ultra-dense table.mt td { padding: 2.1px 3.5px; }
-    .a4-sheet.ultra-dense .th-model-block { font-size: 15.5px; padding: 6px 8px !important; }
-    .a4-sheet.ultra-dense .td-desc { padding: 2px 7px !important; }
-    .a4-sheet.ultra-dense .item-th { font-size: 9.2px; line-height: 1.16; }
-    .a4-sheet.ultra-dense .item-en { font-size: 8px; line-height: 1.12; margin-top: 0; }
-    .a4-sheet.dense .td-code { font-size: 9.2px; }
-    .a4-sheet.dense .td-dot { font-size: 15px; }
-    .a4-sheet.ultra-dense .td-code { font-size: 8.6px; padding: 2px 3px !important; }
-    .a4-sheet.ultra-dense .td-dot { font-size: 14px; }
-    .a4-sheet.ultra-dense .td-qty,
-    .a4-sheet.ultra-dense .td-no { font-size: 9.2px; }
-    .a4-sheet.ultra-dense tr.row-parts-sum td,
-    .a4-sheet.ultra-dense tr.row-labor-hrs td,
-    .a4-sheet.ultra-dense tr.row-labor-cost td { padding: 3px 5px !important; font-size: 9.4px; }
-    .a4-sheet.ultra-dense tr.row-sum-total td { padding: 4px 5px !important; font-size: 9.8px; }
-    .a4-sheet.ultra-dense tr.row-chk-header td { padding: 3.5px 6px !important; }
-    .a4-sheet.ultra-dense .td-chk-desc { padding: 1.7px 7px !important; font-size: 8.8px; line-height: 1.16; }
-    .a4-sheet.ultra-dense .td-chk-no,
-    .a4-sheet.ultra-dense .td-chk-val { padding: 1.7px 2px !important; font-size: 8.8px; line-height: 1.16; }
-
-    /* Bottom Divider & Remarks */
-    .bottom-brand-bar {
-      height: 7px;
-      background: var(--t-bottom-bar);
-      flex-shrink: 0;
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 0 20px 26px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
-    .sheet-remarks {
-      background: #FFFFFF;
-      padding: 8px 14px 10px;
-      flex-shrink: 0;
-    }
-    .remarks-title {
-      font-size: 9.5px;
-      font-weight: 700;
-      font-style: italic;
-      color: #111827;
-      margin: 0 0 2px;
-    }
-    .remarks-list { margin: 0; padding: 0; list-style: none; }
-    .remarks-list li {
-      font-size: 8.8px;
-      font-weight: 700;
-      font-style: italic;
-      color: #111827;
-      line-height: 1.38;
-    }
-    .a4-sheet.ultra-dense .sheet-remarks { padding: 6px 12px 8px; }
-    .a4-sheet.ultra-dense .remarks-list li { font-size: 8.2px; line-height: 1.32; }
 
     /* Toast */
     .toast {
@@ -1043,8 +372,8 @@
       bottom: 20px;
       transform: translate(-50%, 10px);
       background: #111827;
-      color: #FFF;
-      padding: 9px 16px;
+      color: #FFFFFF;
+      padding: 10px 16px;
       border-radius: 999px;
       font-size: 12.5px;
       font-weight: 600;
@@ -1053,1082 +382,247 @@
       opacity: 0;
       transition: all 0.2s;
       pointer-events: none;
-      white-space: nowrap;
       max-width: 92vw;
+      text-align: center;
     }
-    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
 
-    /* =========================================================================
-       6. MOBILE RESPONSIVE EXPERIENCE (<= 820px)
-       ========================================================================= */
-    @media (max-width: 820px) {
-      .topbar-inner { padding: 8px 12px; gap: 0; flex-direction: column; align-items: stretch; }
-      .topbar-row1 { width: 100%; gap: 8px; }
-      .brand-left { gap: 8px; }
-      .gwm-logo-svg { height: 20px; }
-      .brand-divider { height: 18px; }
-      .brand-text-th { font-size: 12.5px; }
-      .partner-pill { font-size: 9px; padding: 1px 5px; margin-left: 5px; }
+    /* Mobile Responsive */
+    @media (max-width: 760px) {
+      .topbar-inner { padding: 10px 14px; }
+      .gwm-logo-svg { height: 22px; }
+      .brand-divider { height: 20px; }
+      .brand-text-th { font-size: 13px; }
       .brand-text-en { display: none; }
-      .sync-pill { padding: 3px 8px; font-size: 10.5px; }
-      .btn-icon { min-width: 28px; height: 28px; padding: 4px 7px; font-size: 13px; }
+      .portal-badge { padding: 4px 9px; font-size: 10.5px; }
 
-      .topbar-controls { width: 100%; margin-top: 8px; padding-top: 8px; gap: 6px; flex-wrap: nowrap; }
-      .ctrl-left { flex: 1; min-width: 0; gap: 6px; }
-      .ctrl-right { flex-shrink: 0; flex-wrap: nowrap; gap: 5px; }
-      .topbar-controls .btn { padding: 6px 9px; font-size: 12px; height: 34px; }
-      .topbar-controls .lbl-hide-mob { display: none; }
-      .topbar-controls .quick-select { flex: 1; min-width: 0; max-width: none; height: 34px; padding: 4px 8px; font-size: 12px; }
+      main { padding: 24px 14px 36px; align-items: flex-start; }
+      .hero { margin-bottom: 20px; }
+      .hero h1 { font-size: 21px; }
+      .hero p { font-size: 13px; }
 
-      .landing-wrap { padding: 20px 12px 44px; }
-      .hero { margin-bottom: 18px; }
-      .hero h1 { font-size: 20px; }
-      .hero p { font-size: 12.5px; }
-      .selector-card { padding: 16px 14px; border-radius: 14px; }
-      .card-grid, .card-grid.cols-4, .card-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
-      .pick-card { padding: 12px; }
-      .pick-name { font-size: 14px; }
-
-      .table-page-wrap { margin: 10px auto 36px; padding: 0 10px; }
-
-      /* Mobile View Switcher */
-      .mobile-mode-bar {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4px;
-        background: #E5E7EB;
-        padding: 4px;
-        border-radius: 10px;
-        margin-bottom: 12px;
+      .portal-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
       }
-      .mmode-btn {
-        font-family: var(--font);
-        font-size: 12.5px;
-        font-weight: 700;
-        border: none;
-        background: transparent;
-        color: #4B5563;
-        padding: 8px 10px;
-        border-radius: 7px;
-        cursor: pointer;
-        transition: all 0.15s;
-      }
-      .mmode-btn.active {
-        background: #FFFFFF;
-        color: var(--gwm-red);
-        box-shadow: 0 1px 4px rgba(17, 24, 39, 0.1);
-      }
-
-      body.mob-mode-cards .mobile-card-view { display: block; }
-      body.mob-mode-cards .a4-sheet-wrap { display: none; }
-      body.mob-mode-table .mobile-card-view { display: none; }
-      body.mob-mode-table .a4-sheet-wrap { display: block; }
-
-      /* Mobile Card View (Brand-Themed via data-brand) */
-      .m-model-head {
-        background: var(--t-banner);
-        color: #FFFFFF;
-        border-radius: 13px;
-        padding: 13px 15px;
-        margin-bottom: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
-      }
-      .m-model-title { font-size: 15.5px; font-weight: 700; line-height: 1.25; }
-      .m-model-sub { font-size: 11px; opacity: 0.9; margin-top: 2px; }
-      .m-brand-svg { display: none; }
-
-      .m-pill-strip {
-        display: flex;
-        gap: 8px;
-        overflow-x: auto;
-        padding: 2px 2px 10px;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-      }
-      .m-pill-strip::-webkit-scrollbar { display: none; }
-      .m-km-pill {
-        flex: 0 0 auto;
-        scroll-snap-align: start;
-        font-family: var(--font);
-        text-align: center;
-        background: #FFF;
-        border: 1.5px solid var(--border);
-        border-radius: 11px;
-        padding: 8px 13px;
-        cursor: pointer;
-        transition: all 0.15s;
-        min-width: 104px;
-      }
-      .m-km-pill .mk1 { display: block; font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; }
-      .m-km-pill .mk2 { display: block; font-size: 11px; font-weight: 500; color: var(--text-muted); white-space: nowrap; }
-      .m-km-pill.active {
-        background: var(--t-hl-head);
-        border-color: var(--t-hl-head);
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
-      }
-      .m-km-pill.active .mk1, .m-km-pill.active .mk2 { color: #FFF; }
-
-      .m-cost-card {
-        background: #FFF;
-        border: 1px solid var(--t-grid-border);
-        border-radius: 14px;
-        overflow: hidden;
-        margin-bottom: 12px;
-        box-shadow: 0 2px 10px rgba(17, 24, 39, 0.04);
-      }
-      .m-cost-grid { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--t-grid-border); }
-      .m-cost-cell { padding: 11px 14px; }
-      .m-cost-cell:first-child { border-right: 1px solid var(--t-grid-border); }
-      .m-cost-lbl { font-size: 11px; color: var(--text-muted); margin-bottom: 2px; }
-      .m-cost-val { font-family: 'Inter', var(--font); font-size: 15.5px; font-weight: 700; color: var(--text); }
-      .m-cost-total {
-        background: var(--t-total-bg);
-        color: var(--t-total-text);
-        padding: 12px 14px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-      }
-      .m-cost-total-lbl { font-size: 12.5px; font-weight: 700; line-height: 1.25; }
-      .m-cost-total-sub { display: block; font-size: 10.5px; font-weight: 500; opacity: 0.85; }
-      .m-cost-total-val { font-family: 'Inter', var(--font); font-size: 20px; font-weight: 800; white-space: nowrap; }
-
-      .m-sec-card {
-        background: #FFF;
-        border: 1px solid var(--t-grid-border);
-        border-radius: 14px;
-        overflow: hidden;
-        margin-bottom: 12px;
-      }
-      .m-sec-head {
-        padding: 10px 14px;
-        background: var(--t-chk-head-bg);
-        color: var(--t-chk-head-text);
-        border-bottom: 1px solid var(--t-grid-border);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        font-size: 13px;
-        font-weight: 700;
-      }
-      .m-sec-count { font-size: 11px; font-weight: 600; opacity: 0.8; }
-      .m-part-row {
-        padding: 10px 14px;
-        border-bottom: 1px solid #F1F5F9;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-      .m-part-row:last-child { border-bottom: none; }
-      .m-part-info { min-width: 0; flex: 1; }
-      .m-part-th { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
-      .m-part-en { font-size: 11px; color: var(--text-muted); line-height: 1.25; margin-top: 1px; }
-      .m-part-right { text-align: right; flex-shrink: 0; }
-      .m-code-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 4px;
-        font-family: 'Inter', monospace;
-        font-size: 11px;
-        font-weight: 700;
-        color: #0F172A;
-        background: #F1F5F9;
-        border: 1px solid #CBD5E1;
-        padding: 2px 7px;
-        border-radius: 5px;
-        margin-bottom: 4px;
-        cursor: pointer;
-      }
-      .m-code-pill:active { background: #E2E8F0; }
-      .m-part-qty {
-        display: inline-block;
-        margin-top: 2px;
-        font-size: 10.5px;
-        font-weight: 600;
-        background: #F3F4F6;
-        color: #4B5563;
-        padding: 1px 7px;
-        border-radius: 999px;
-        white-space: nowrap;
-      }
-      .m-empty-parts { padding: 18px 14px; text-align: center; font-size: 12.5px; color: var(--text-muted); }
-
-      .m-chk-row {
-        padding: 9px 14px;
-        border-bottom: 1px solid #F1F5F9;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-      }
-      .m-chk-row:last-child { border-bottom: none; }
-      .m-chk-span { padding: 10px 14px; border-bottom: 1px solid #F1F5F9; background: #FAFAFA; }
-      .m-chk-span:last-child { border-bottom: none; }
-      .m-chk-span-note { font-size: 11.5px; color: var(--text-sub); font-weight: 600; margin-top: 3px; line-height: 1.35; }
-      .m-chk-badge {
-        display: inline-flex;
-        align-items: center;
-        padding: 3px 9px;
-        border-radius: 999px;
-        font-size: 11px;
-        font-weight: 700;
-        white-space: nowrap;
-        flex-shrink: 0;
-        border: 1px solid transparent;
-      }
-      .chk-I { background: #F3F4F6; color: #374151; border-color: #D1D5DB; }
-      .chk-L { background: #FEF3C7; color: #B45309; border-color: #FCD34D; }
-      .chk-R { background: #FEF2F2; color: #DC2626; border-color: #FCA5A5; }
-      .chk-C { background: #EFF6FF; color: #1D4ED8; border-color: #93C5FD; }
-      .m-rem-list { margin: 0; padding: 10px 14px 12px; list-style: none; }
-      .m-rem-list li { font-size: 11.5px; color: #4B5563; line-height: 1.48; margin-bottom: 4px; font-style: italic; font-weight: 600; }
-
-      /* Mobile Full Matrix Mode (Sticky Left Column + Nowrap Numbers) */
-      .mobile-swipe-hint {
-        display: block;
-        text-align: center;
-        font-size: 11.5px;
-        font-weight: 600;
-        color: var(--gwm-red);
-        background: var(--gwm-red-soft);
-        border: 1px solid #FECACA;
-        border-radius: 8px;
-        padding: 6px 10px;
-        margin-bottom: 8px;
-      }
-      .a4-sheet { border-radius: 10px; }
-      .sheet-banner { padding: 10px 12px; }
-      .sheet-logo-svg { height: 18px; }
-      .sheet-title-center { font-size: 12px; }
-      .sheet-brand-right { width: 74px; }
-
-      table.mt { min-width: 980px; table-layout: fixed; }
-      table.mt .sticky-no { position: sticky; left: 0; z-index: 4; }
-      table.mt .sticky-code { position: sticky; left: 32px; z-index: 4; }
-      table.mt .sticky-desc {
-        position: sticky;
-        left: 158px;
-        z-index: 4;
-        box-shadow: 3px 0 6px -2px rgba(17, 24, 39, 0.14);
-      }
-      table.mt .sticky-chk-desc {
-        position: sticky;
-        left: 32px;
-        z-index: 4;
-        box-shadow: 3px 0 6px -2px rgba(17, 24, 39, 0.14);
-      }
-      table.mt .sticky-sum {
-        position: sticky;
-        left: 0;
-        z-index: 5;
-        box-shadow: 3px 0 6px -2px rgba(17, 24, 39, 0.14);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .card-grid, .card-grid.cols-4, .card-grid.cols-3 { grid-template-columns: 1fr; }
-    }
-
-    /* =========================================================================
-       7. OFF-SCREEN PDF EXPORT SANDBOX (1040px FOR CRISP A4 ON ALL DEVICES)
-       ========================================================================= */
-    .pdf-render-sandbox {
-      position: fixed;
-      left: -12000px;
-      top: 0;
-      width: 1040px;
-      background: #FFFFFF;
-      z-index: -1;
-      pointer-events: none;
-    }
-    .pdf-render-sandbox .a4-sheet {
-      width: 1040px !important;
-      max-width: 1040px !important;
-      box-shadow: none !important;
-      border-radius: 0 !important;
-      margin: 0 !important;
-    }
-    .pdf-render-sandbox .sheet-banner {
-      padding: 11px 18px !important;
-    }
-    .pdf-render-sandbox .sheet-logo-svg {
-      height: 27px !important;
-      width: 110px !important;
-    }
-    .pdf-render-sandbox .sheet-title-center {
-      font-size: 18px !important;
-    }
-    .pdf-render-sandbox .sheet-brand-right {
-      width: 110px !important;
-    }
-    .pdf-render-sandbox .table-scroll {
-      overflow: visible !important;
-    }
-    .pdf-render-sandbox table.mt { min-width: 0 !important; width: 100% !important; }
-    .pdf-render-sandbox table.mt th,
-    .pdf-render-sandbox table.mt td { position: static !important; box-shadow: none !important; }
-
-    /* =========================================================================
-       8. EXACT 1-PAGE A4 PORTRAIT PRINT RULES
-       ========================================================================= */
-    @page { size: A4 portrait; margin: 5mm; }
-    @media print {
-      html, body {
-        background: #FFFFFF !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
-      }
-      .no-print, .topbar, .toast, .err-banner, .mobile-mode-bar, .mobile-card-view, .mobile-swipe-hint, .bulk-backdrop {
-        display: none !important;
-      }
-      .a4-sheet-wrap { display: block !important; }
-      .table-page-wrap { max-width: none !important; margin: 0 !important; padding: 0 !important; }
-      .a4-sheet {
-        width: 200mm !important;
-        max-width: 200mm !important;
-        max-height: 287mm !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        margin: 0 auto !important;
-        page-break-after: avoid !important;
-        page-break-inside: avoid !important;
-      }
-      .table-scroll { overflow: visible !important; }
-      table.mt { min-width: 0 !important; width: 100% !important; }
-      table.mt th, table.mt td { position: static !important; box-shadow: none !important; }
-      .th-km-head.col-hl, .th-col-lbl.col-hl { background: var(--t-mileage-bg) !important; color: var(--t-mileage-text) !important; }
-      .td-dot.td-hl, .td-chk-val.td-hl { background: #FFFFFF !important; }
-      tr.chk-row-stripe td.td-chk-val.td-hl { background: var(--t-chk-stripe) !important; }
-      tr.row-parts-sum td.td-hl { background: var(--t-sum-bg) !important; }
-      tr.row-labor-hrs td.td-hl, tr.row-labor-cost td.td-hl { background: var(--t-labor-bg) !important; }
+      .portal-card { padding: 20px 18px 18px; border-radius: 15px; }
+      .card-icon { width: 44px; height: 44px; border-radius: 12px; }
+      .card-icon svg { width: 22px; height: 22px; }
+      .card-title { font-size: 18px; }
+      .feature-list { margin-bottom: 18px; gap: 7px; }
+      .feature-list li { font-size: 12.5px; }
     }
   </style>
 </head>
-<body class="mob-mode-cards">
-  <div id="errBanner" class="err-banner no-print"></div>
-
-  <!-- TOP NAVIGATION BAR -->
-  <header class="topbar no-print">
+<body>
+  <!-- TOP BAR -->
+  <header class="topbar">
     <div class="topbar-inner">
-      <div class="topbar-row1">
-        <div class="brand-left" onclick="goHome()" title="กลับหน้าเลือกรุ่นรถ">
-          <!-- Official GWM Red Oval Emblem + Wordmark SVG -->
-          <svg class="gwm-logo-svg" viewBox="0 0 268 66" xmlns="http://www.w3.org/2000/svg" aria-label="GWM">
-            <ellipse cx="46" cy="33" rx="43.5" ry="27.5" fill="none" stroke="currentColor" stroke-width="2.4" />
-            <ellipse cx="46" cy="33" rx="37.5" ry="22.5" fill="none" stroke="currentColor" stroke-width="3.2" />
-            <path fill="currentColor" d="M 44.5 15.5 L 30.5 23.8 L 30.5 34.5 C 30.5 41.2 23.5 43.2 18.0 41.0 C 13.5 39.2 10.8 35.2 10.2 29.5 C 9.8 39.5 16.5 48.8 30.5 51.0 C 37.5 52.0 42.5 50.2 44.5 47.0 Z" />
-            <path fill="currentColor" d="M 47.5 15.5 L 61.5 23.8 L 61.5 34.5 C 61.5 41.2 68.5 43.2 74.0 41.0 C 78.5 39.2 81.2 35.2 81.8 29.5 C 82.2 39.5 75.5 48.8 61.5 51.0 C 54.5 52.0 49.5 50.2 47.5 47.0 Z" />
-            <path fill="currentColor" d="M 146 22.5 L 146 18.5 C 146 16.2 143.5 15 139 15 L 116 15 C 107.5 15 104 20.5 104 33 C 104 45.5 107.5 51 116 51 L 142 51 C 145 51 147 49 147 46 L 147 30 L 125 30 L 125 37 L 139 37 L 139 43.5 L 118 43.5 C 113.5 43.5 112 40.5 112 33 C 112 25.5 113.5 22.5 118 22.5 Z" />
-            <path fill="currentColor" d="M 153 15 L 161.5 15 L 169 41 L 176.5 15 L 184 15 L 191.5 41 L 199 15 L 207.5 15 L 196.5 51 L 187.5 51 L 180.25 27.5 L 173 51 L 164 51 Z" />
-            <path fill="currentColor" d="M 214 51 L 214 15 L 224.5 15 L 238 38.5 L 251.5 15 L 262 15 L 262 51 L 254 51 L 254 26.5 L 241.5 47.5 L 234.5 47.5 L 222 26.5 L 222 51 Z" />
-          </svg>
-          <div class="brand-divider"></div>
-          <div class="brand-titles">
-            <div class="brand-text-th">ตารางบำรุงรักษาตามระยะทาง<span class="partner-pill">PARTNER</span></div>
-            <div class="brand-text-en">Partner Maintenance Table &amp; Part Numbers</div>
-          </div>
-        </div>
-
-        <div class="sync-group">
-          <span id="syncPill" class="sync-pill loading" title="สถานะการเชื่อมต่อ SharePoint">
-            <span class="sync-dot"></span>
-            <span id="syncPillText">กำลังซิงก์...</span>
-          </span>
-          <button class="btn btn-icon" type="button" onclick="pullRemoteData(false)" title="รีเฟรชข้อมูลล่าสุด">↻</button>
+      <div class="brand-left">
+        <!-- Official GWM Red Oval Emblem + Wordmark SVG -->
+        <svg class="gwm-logo-svg" viewBox="0 0 268 66" xmlns="http://www.w3.org/2000/svg" aria-label="GWM">
+          <ellipse cx="46" cy="33" rx="43.5" ry="27.5" fill="none" stroke="currentColor" stroke-width="2.4" />
+          <ellipse cx="46" cy="33" rx="37.5" ry="22.5" fill="none" stroke="currentColor" stroke-width="3.2" />
+          <path fill="currentColor" d="M 44.5 15.5 L 30.5 23.8 L 30.5 34.5 C 30.5 41.2 23.5 43.2 18.0 41.0 C 13.5 39.2 10.8 35.2 10.2 29.5 C 9.8 39.5 16.5 48.8 30.5 51.0 C 37.5 52.0 42.5 50.2 44.5 47.0 Z" />
+          <path fill="currentColor" d="M 47.5 15.5 L 61.5 23.8 L 61.5 34.5 C 61.5 41.2 68.5 43.2 74.0 41.0 C 78.5 39.2 81.2 35.2 81.8 29.5 C 82.2 39.5 75.5 48.8 61.5 51.0 C 54.5 52.0 49.5 50.2 47.5 47.0 Z" />
+          <path fill="currentColor" d="M 146 22.5 L 146 18.5 C 146 16.2 143.5 15 139 15 L 116 15 C 107.5 15 104 20.5 104 33 C 104 45.5 107.5 51 116 51 L 142 51 C 145 51 147 49 147 46 L 147 30 L 125 30 L 125 37 L 139 37 L 139 43.5 L 118 43.5 C 113.5 43.5 112 40.5 112 33 C 112 25.5 113.5 22.5 118 22.5 Z" />
+          <path fill="currentColor" d="M 153 15 L 161.5 15 L 169 41 L 176.5 15 L 184 15 L 191.5 41 L 199 15 L 207.5 15 L 196.5 51 L 187.5 51 L 180.25 27.5 L 173 51 L 164 51 Z" />
+          <path fill="currentColor" d="M 214 51 L 214 15 L 224.5 15 L 238 38.5 L 251.5 15 L 262 15 L 262 51 L 254 51 L 254 26.5 L 241.5 47.5 L 234.5 47.5 L 222 26.5 L 222 51 Z" />
+        </svg>
+        <div class="brand-divider"></div>
+        <div class="brand-titles">
+          <div class="brand-text-th">ตารางบำรุงรักษาตามระยะทาง</div>
+          <div class="brand-text-en">GWM Maintenance Table Portal</div>
         </div>
       </div>
 
-      <!-- Action Bar (Visible when viewing a vehicle) -->
-      <div id="tableControls" class="topbar-controls hidden">
-        <div class="ctrl-left">
-          <button class="btn" type="button" onclick="goHome()" title="เปลี่ยนรุ่นรถ">←<span class="lbl-hide-mob"> เปลี่ยนรุ่นรถ</span></button>
-          <select id="quickSubModelSelect" class="quick-select" onchange="openSubModel(this.value)"></select>
-        </div>
-        <div class="ctrl-right">
-          <button class="btn" type="button" onclick="copyShareLink()" title="คัดลอกลิงก์">🔗<span class="lbl-hide-mob"> คัดลอกลิงก์</span></button>
-          <button id="btnDownloadPdf" class="btn btn-red" type="button" onclick="downloadPdf()" title="ดาวน์โหลด PDF (1 หน้า A4)">
-            <span>⬇</span><span>ดาวน์โหลด PDF<span class="lbl-hide-mob"> (1 หน้า A4)</span></span>
-          </button>
-          <button id="btnDownloadAllTop" class="btn btn-dark" type="button" onclick="openBulkDownloadModal()" title="ดาวน์โหลด PDF ทุกรุ่น (All Models)">
-            <span>📦</span><span>ทุกรุ่น<span class="lbl-hide-mob"> (All)</span></span>
-          </button>
-          <button class="btn" type="button" onclick="window.print()" title="พิมพ์">🖨<span class="lbl-hide-mob"> พิมพ์</span></button>
-        </div>
-      </div>
+      <span id="statusBadge" class="portal-badge">
+        <span class="dot"></span>
+        <span id="statusText">GWM Thailand</span>
+      </span>
     </div>
   </header>
 
-  <!-- VIEW 1: 3-STEP VEHICLE SELECTOR -->
-  <section id="viewLanding" class="landing-wrap no-print">
-    <div class="hero">
-      <div class="hero-eyebrow">GWM THAILAND AFTERSALES • PARTNER PORTAL</div>
-      <h1>เลือกรุ่นรถยนต์เพื่อตรวจสอบตารางบำรุงรักษาและเบอร์อะไหล่</h1>
-      <p>เลือกแบรนด์ รุ่นรถ และรุ่นย่อย เพื่อดูเบอร์อะไหล่ รอบการเปลี่ยน และรายการตรวจสอบมาตรฐาน GWM พร้อมดาวน์โหลด PDF</p>
-      <div class="hero-actions">
-        <button id="btnDownloadAllHero" class="btn btn-red btn-hero-all" type="button" onclick="openBulkDownloadModal()">
-          <span>⬇</span>
-          <span>ดาวน์โหลด PDF ทุกรุ่น (All Models)</span>
-          <span id="heroAllCount" class="hero-count-pill">0 รุ่น</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="selector-card">
-      <div class="step-section">
-        <div class="step-head">
-          <span class="step-num">1</span>
-          <span class="step-title">เลือกแบรนด์รถยนต์ <span class="step-sub">(Brand)</span></span>
-        </div>
-        <div id="brandGrid" class="card-grid"></div>
-      </div>
-
-      <div id="stepModelWrap" class="step-section hidden">
-        <div class="step-head">
-          <span class="step-num">2</span>
-          <span class="step-title">เลือกรุ่นรถยนต์ <span class="step-sub" id="modelStepLabel">(Model)</span></span>
-        </div>
-        <div id="modelGrid" class="card-grid cols-4"></div>
-      </div>
-
-      <div id="stepSubModelWrap" class="step-section hidden">
-        <div class="step-head">
-          <span class="step-num">3</span>
-          <span class="step-title">เลือกรุ่นย่อย <span class="step-sub" id="subModelStepLabel">(Sub-Model)</span></span>
-        </div>
-        <div id="subModelGrid" class="card-grid cols-3"></div>
-      </div>
-    </div>
-
-    <div class="landing-footer" id="landingFooterDate">ข้อมูลราคามาตรฐาน GWM Thailand</div>
-  </section>
-
-  <!-- VIEW 2: MAINTENANCE TABLE (MOBILE DUAL MODE + OFFICIAL A4 SHEET) -->
-  <section id="viewTable" class="table-page-wrap hidden">
-    <!-- Mobile View Switcher -->
-    <div class="mobile-mode-bar no-print">
-      <button id="btnMobCards" class="mmode-btn active" type="button" onclick="setMobileMode('cards')">ดูแบบรายระยะ (แนะนำ)</button>
-      <button id="btnMobTable" class="mmode-btn" type="button" onclick="setMobileMode('table')">ตารางรวมทั้งหมด</button>
-    </div>
-
-    <!-- MOBILE CARD VIEW -->
-    <div id="mobileCardView" class="mobile-card-view no-print" data-brand="haval">
-      <div class="m-model-head">
-        <div>
-          <div id="mobModelTitle" class="m-model-title">-</div>
-          <div id="mobModelSub" class="m-model-sub">-</div>
-        </div>
-        <div id="mobBrandSvg" class="m-brand-svg"></div>
-      </div>
-
-      <div id="mobPillStrip" class="m-pill-strip"></div>
-
-      <div class="m-cost-card">
-        <div class="m-cost-grid">
-          <div class="m-cost-cell">
-            <div class="m-cost-lbl">รายการเปลี่ยนอะไหล่</div>
-            <div id="mobPartsStat" class="m-cost-val">0 รายการ</div>
-          </div>
-          <div class="m-cost-cell">
-            <div class="m-cost-lbl">รายการตรวจสอบ</div>
-            <div id="mobChkStat" class="m-cost-val">0 รายการ</div>
-          </div>
-        </div>
-        <div class="m-cost-total">
-          <div class="m-cost-total-lbl">
-            รอบเช็กระยะที่เลือก (Partner Schedule)
-            <span class="m-cost-total-sub">แตะที่เบอร์อะไหล่เพื่อคัดลอกรหัส</span>
-          </div>
-          <div id="mobSelectedKm" class="m-cost-total-val" style="font-size:16px;">-</div>
+  <!-- MAIN PORTAL SELECTOR -->
+  <main>
+    <div class="container">
+      <div class="hero">
+        <div class="hero-eyebrow">GWM THAILAND AFTERSALES</div>
+        <h1>เลือกรูปแบบการเข้าใช้งาน</h1>
+        <p>กรุณาเลือกหน้าตารางบำรุงรักษาตามระยะทางที่ต้องการใช้งานสำหรับพาร์ทเนอร์สโตร์หรือลูกค้า</p>
+        <div class="brand-strip" aria-label="Supported GWM Brands">
+          <span class="brand-chip"><i style="background:#1F3864;"></i>HAVAL</span>
+          <span class="brand-chip"><i style="background:#42A39E;"></i>ORA</span>
+          <span class="brand-chip"><i style="background:#A68310;"></i>TANK</span>
+          <span class="brand-chip"><i style="background:#ABA399;"></i>WEY</span>
+          <span class="brand-chip"><i style="background:#747A83;"></i>POER</span>
         </div>
       </div>
 
-      <div class="m-sec-card">
-        <div class="m-sec-head">
-          <span>รายการเปลี่ยนอะไหล่</span>
-          <span id="mobPartsCount" class="m-sec-count">0 รายการ</span>
-        </div>
-        <div id="mobPartsList"></div>
-      </div>
-
-      <div class="m-sec-card">
-        <div class="m-sec-head">
-          <span>รายการตรวจสอบ (Check-up)</span>
-          <span id="mobCheckupCount" class="m-sec-count">0 รายการ</span>
-        </div>
-        <div id="mobCheckupList"></div>
-      </div>
-
-      <div class="m-sec-card">
-        <div class="m-sec-head"><span>Remarks :</span></div>
-        <ul id="mobRemarksList" class="m-rem-list"></ul>
-      </div>
-    </div>
-
-    <!-- OFFICIAL 1-PAGE A4 SHEET (DESKTOP, PRINT & DIRECT PDF SOURCE) -->
-    <div class="a4-sheet-wrap">
-      <div class="mobile-swipe-hint no-print">← เลื่อนซ้าย-ขวาเพื่อดูทุกระยะ →</div>
-      <div id="a4Sheet" class="a4-sheet" data-brand="haval">
-        <!-- Brand Banner -->
-        <div class="sheet-banner">
-          <svg class="sheet-logo-svg" viewBox="0 0 268 66" xmlns="http://www.w3.org/2000/svg" aria-label="GWM">
-            <ellipse cx="46" cy="33" rx="43.5" ry="27.5" fill="none" stroke="currentColor" stroke-width="2.4" />
-            <ellipse cx="46" cy="33" rx="37.5" ry="22.5" fill="none" stroke="currentColor" stroke-width="3.2" />
-            <path fill="currentColor" d="M 44.5 15.5 L 30.5 23.8 L 30.5 34.5 C 30.5 41.2 23.5 43.2 18.0 41.0 C 13.5 39.2 10.8 35.2 10.2 29.5 C 9.8 39.5 16.5 48.8 30.5 51.0 C 37.5 52.0 42.5 50.2 44.5 47.0 Z" />
-            <path fill="currentColor" d="M 47.5 15.5 L 61.5 23.8 L 61.5 34.5 C 61.5 41.2 68.5 43.2 74.0 41.0 C 78.5 39.2 81.2 35.2 81.8 29.5 C 82.2 39.5 75.5 48.8 61.5 51.0 C 54.5 52.0 49.5 50.2 47.5 47.0 Z" />
-            <path fill="currentColor" d="M 146 22.5 L 146 18.5 C 146 16.2 143.5 15 139 15 L 116 15 C 107.5 15 104 20.5 104 33 C 104 45.5 107.5 51 116 51 L 142 51 C 145 51 147 49 147 46 L 147 30 L 125 30 L 125 37 L 139 37 L 139 43.5 L 118 43.5 C 113.5 43.5 112 40.5 112 33 C 112 25.5 113.5 22.5 118 22.5 Z" />
-            <path fill="currentColor" d="M 153 15 L 161.5 15 L 169 41 L 176.5 15 L 184 15 L 191.5 41 L 199 15 L 207.5 15 L 196.5 51 L 187.5 51 L 180.25 27.5 L 173 51 L 164 51 Z" />
-            <path fill="currentColor" d="M 214 51 L 214 15 L 224.5 15 L 238 38.5 L 251.5 15 L 262 15 L 262 51 L 254 51 L 254 26.5 L 241.5 47.5 L 234.5 47.5 L 222 26.5 L 222 51 Z" />
-          </svg>
-          <div class="sheet-title-center">ตารางบำรุงรักษาตามระยะทาง / Maintenance Table</div>
-          <div id="sheetBrandRight" class="sheet-brand-right"></div>
-        </div>
-
-        <!-- Matrix Body -->
-        <div class="sheet-body">
-          <div class="table-scroll">
-            <table class="mt" id="maintenanceTable">
-              <colgroup id="tableColGroup"></colgroup>
-              <thead id="tableHead"></thead>
-              <tbody id="tableBody"></tbody>
-            </table>
-          </div>
-
-          <div class="bottom-brand-bar"></div>
-
-          <!-- Remarks Footer -->
-          <div class="sheet-remarks">
-            <div class="remarks-title">Remarks :</div>
-            <ul id="remarksList" class="remarks-list"></ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BULK DOWNLOAD ALL MODELS MODAL -->
-  <div id="bulkPdfModal" class="bulk-backdrop no-print" onclick="if(event.target===this && !bulkRunning) closeBulkDownloadModal()">
-    <div class="bulk-modal" role="dialog" aria-modal="true" aria-labelledby="bulkModalTitle">
-      <div class="bulk-mhead">
-        <div>
-          <h2 id="bulkModalTitle">ดาวน์โหลด PDF ทุกรุ่น (Partner All Models)</h2>
-          <p>สร้างตารางบำรุงรักษาและเบอร์อะไหล่ขนาด A4 ครบตามธีมของแต่ละแบรนด์อัตโนมัติ</p>
-        </div>
-        <button id="btnBulkCloseX" class="btn btn-icon" type="button" onclick="closeBulkDownloadModal()" title="ปิด">✕</button>
-      </div>
-
-      <div class="bulk-mbody">
-        <div>
-          <label class="bulk-lbl" for="bulkScopeSelect">เลือกกลุ่มรุ่นรถที่ต้องการดาวน์โหลด</label>
-          <select id="bulkScopeSelect" class="bulk-select" onchange="updateBulkModalSummary()"></select>
-        </div>
-
-        <div>
-          <span class="bulk-lbl">รูปแบบไฟล์ที่ต้องการ</span>
-          <div class="bulk-fmt-grid">
-            <label id="lblFmtMerged" class="bulk-fmt-opt active" onclick="selectBulkFormat('merged')">
-              <input type="radio" name="bulkFormat" value="merged" checked />
-              <div>
-                <div class="bulk-fmt-title">รวมเป็น 1 ไฟล์ PDF</div>
-                <div class="bulk-fmt-desc">1 หน้า A4 ต่อ 1 รุ่น เปิดดูและส่งต่อสะดวก</div>
+      <div class="portal-grid">
+        <!-- PARTNER PORTAL CARD -->
+        <a id="cardPartner" class="portal-card card-partner" href="partner.html" onclick="return openPortal(event, 'partner')">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
               </div>
-            </label>
-            <label id="lblFmtZip" class="bulk-fmt-opt" onclick="selectBulkFormat('zip')">
-              <input type="radio" name="bulkFormat" value="zip" />
-              <div>
-                <div class="bulk-fmt-title">แยกไฟล์ PDF (.ZIP)</div>
-                <div class="bulk-fmt-desc">แยกไฟล์รายรุ่นครบทุกคัน รวมในไฟล์ ZIP เดียว</div>
+              <span class="card-tag">Partner Store</span>
+            </div>
+            <h2 class="card-title">สำหรับพาร์ทเนอร์สโตร์ (Partner)</h2>
+            <p class="card-subtitle">ตารางบำรุงรักษาพร้อมเบอร์อะไหล่ รอบการเปลี่ยน และรายการตรวจสอบมาตรฐานศูนย์บริการ</p>
+            <ul class="feature-list">
+              <li><span class="check-dot">✓</span><span>แสดงเบอร์อะไหล่ (Part Number) คลิกเพื่อคัดลอกรหัสไปใช้งานได้ทันที</span></li>
+              <li><span class="check-dot">✓</span><span>แสดงจุดรอบเปลี่ยนอะไหล่ (•) จำนวนที่ใช้ และรายการตรวจสอบ (Check-up)</span></li>
+              <li><span class="check-dot">✓</span><span>ดาวน์โหลด PDF (1 หน้า A4) แยกรายรุ่น หรือรวมทุกรุ่น (.PDF / .ZIP)</span></li>
+            </ul>
+          </div>
+          <div class="card-cta">
+            <span>เข้าใช้งานแบบ Partner</span>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <!-- CUSTOMER PORTAL CARD -->
+        <a id="cardCustomer" class="portal-card card-customer" href="customer.html" onclick="return openPortal(event, 'customer')">
+          <div>
+            <div class="card-top">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                  <circle cx="7" cy="17" r="2"/>
+                  <path d="M9 17h6"/>
+                  <circle cx="17" cy="17" r="2"/>
+                </svg>
               </div>
-            </label>
+              <span class="card-tag">Customer</span>
+            </div>
+            <h2 class="card-title">สำหรับลูกค้า (Customer)</h2>
+            <p class="card-subtitle">ตรวจสอบประมาณการค่าบำรุงรักษา ค่าอะไหล่ ค่าแรง และรายการตรวจเช็กตามระยะทาง</p>
+            <ul class="feature-list">
+              <li><span class="check-dot">✓</span><span>แสดงราคาอะไหล่ ค่าแรง และยอดรวมค่าบำรุงรักษาในแต่ละระยะชัดเจน</span></li>
+              <li><span class="check-dot">✓</span><span>อ่านง่ายบนมือถือทั้งแบบการ์ดรายระยะ และแบบตารางรวมทั้งหมด</span></li>
+              <li><span class="check-dot">✓</span><span>ดาวน์โหลดตารางราคา PDF (1 หน้า A4) หรือส่งลิงก์ต่อให้ลูกค้าได้ทันที</span></li>
+            </ul>
           </div>
-        </div>
-
-        <div id="bulkProgressBox" class="bulk-progress-box hidden">
-          <div class="bulk-prog-top">
-            <span id="bulkProgTitle">กำลังเตรียมข้อมูล...</span>
-            <span id="bulkProgPct">0%</span>
+          <div class="card-cta">
+            <span>เข้าใช้งานแบบ Customer</span>
+            <span class="arrow">→</span>
           </div>
-          <div class="bulk-prog-track">
-            <div id="bulkProgBar" class="bulk-prog-bar"></div>
-          </div>
-          <div id="bulkProgSub" class="bulk-prog-sub">-</div>
-        </div>
-      </div>
-
-      <div class="bulk-mfoot">
-        <button id="btnBulkCancel" class="btn" type="button" onclick="onBulkCancelClick()">ปิด</button>
-        <button id="btnBulkStart" class="btn btn-red" type="button" onclick="startBulkDownload()">
-          <span>⬇</span><span id="btnBulkStartText">เริ่มดาวน์โหลด</span>
-        </button>
+        </a>
       </div>
     </div>
-  </div>
+  </main>
 
-  <div id="toast" class="toast no-print"></div>
+  <footer id="footerNote">
+    GWM Thailand Aftersales • ข้อมูลตารางบำรุงรักษาตามระยะทางมาตรฐาน
+  </footer>
+
+  <div id="toast" class="toast"></div>
 
   <script>
     /* =========================================================================
-       1. ERROR GUARD & CONFIGURATION
+       PORTAL FILE TARGETS (เรียงลำดับไฟล์ที่จะค้นหาอัตโนมัติบน GitHub Pages)
        ========================================================================= */
-    window.onerror = function(msg, src, line) {
-      var b = document.getElementById('errBanner');
-      if (b) {
-        b.style.display = 'block';
-        b.textContent = 'เกิดข้อผิดพลาดในสคริปต์ (บรรทัด ' + line + '): ' + msg;
-      }
+    const PORTAL_TARGETS = {
+      partner: ['./partner.html', './gwm_partner_portal-v2.html', './gwm_partner_portal.html'],
+      customer: ['./customer.html', './gwm_customer_portal-v5.html', './gwm_customer_portal.html']
     };
 
-    const AMP = String.fromCharCode(38);
     const DB_KEY = 'GWM_MAINTENANCE_DB_V2';
+    const AMP = String.fromCharCode(38);
     const REMOTE_PULL_URL =
       'https://defaulte44e666ccaa74db8a603f27d017cf5.f8.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/23/workflows/27dd6987f3ec42b7903cf0353e0ba527/triggers/manual/paths/invoke?' +
       ['api-version=1', 'sp=%2Ftriggers%2Fmanual%2Frun', 'sv=1.0', 'sig=WHn0gLyL69u_qs5aC5b36smm4Xl0jeUgvlvvL1t9m-E'].join(AMP);
-
-    const CHK_LABELS = { I: 'ตรวจสอบ', L: 'หล่อลื่น', R: 'เปลี่ยน', C: 'ทำความสะอาด' };
-    const BRAND_ACCENTS = {
-      haval: '#1F3864',
-      ora: '#42A39E',
-      tank: '#A68310',
-      wey: '#ABA399',
-      poer: '#747A83',
-      gwm: '#E61F18'
-    };
-
-    let DB = null;
-    let selectedBrandId = null;
-    let selectedModelId = null;
-    let activeSubModelId = null;
-    let highlightCol = -1;
-    let mobileActiveCol = 0;
-    let booted = false;
-
-    /* =========================================================================
-       2. SAFE UTILITIES
-       ========================================================================= */
-    function esc(s) {
-      const str = String(s == null ? '' : s);
-      let out = '';
-      for (let i = 0; i < str.length; i++) {
-        const c = str.charCodeAt(i);
-        if (c === 38) out += AMP + 'amp;';
-        else if (c === 60) out += AMP + 'lt;';
-        else if (c === 62) out += AMP + 'gt;';
-        else if (c === 34) out += AMP + 'quot;';
-        else if (c === 39) out += AMP + '#39;';
-        else out += str[i];
-      }
-      return out;
-    }
-
-    function encArg(s) {
-      return encodeURIComponent(String(s == null ? '' : s)).split(String.fromCharCode(39)).join('%27');
-    }
-
-    function pNum(v) {
-      if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
-      const n = parseFloat(String(v == null ? '' : v).split(',').join('').trim());
-      return Number.isFinite(n) ? n : 0;
-    }
-
-    function fNum(v) {
-      return Math.round(pNum(v)).toLocaleString('en-US');
-    }
-
-    function stripBom(s) {
-      let str = String(s || '');
-      while (str.length && str.charCodeAt(0) === 65279) str = str.slice(1);
-      return str;
-    }
-
-    function cleanCheckupNameTh(s) {
-      return String(s == null ? '' : s)
-        .replace(/\s*\/\s*new\s*check\b/gi, '')
-        .trim();
-    }
-
-    function cleanCheckupNameEn(s) {
-      const cleaned = String(s == null ? '' : s)
-        .replace(/\s*\/\s*new\s*check\b/gi, '')
-        .replace(/^\s*\/?\s*new\s*check\s*$/i, '')
-        .trim();
-      return cleaned;
-    }
-
-    function toArr(v, fb) {
-      if (Array.isArray(v)) return v;
-      if (v && typeof v === 'object') return Object.values(v);
-      return fb;
-    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(el._t);
-      el._t = setTimeout(function() { el.classList.remove('show'); }, 3000);
+      el._t = setTimeout(function() { el.classList.remove('show'); }, 3200);
     }
 
-    function setSyncPill(mode, text, title) {
-      const pill = document.getElementById('syncPill');
-      pill.className = 'sync-pill' + (mode ? (' ' + mode) : '');
-      pill.title = title || text;
-      document.getElementById('syncPillText').textContent = text;
+    function buildTargetUrl(path) {
+      try {
+        const current = new URL(window.location.href);
+        const sub = current.searchParams.get('submodel');
+        if (sub) return path + '?submodel=' + encodeURIComponent(sub);
+      } catch (e) {}
+      return path;
     }
 
-    /* =========================================================================
-       3. AUTOMATIC PER-BRAND / PER-MODEL THEME ENGINE & VECTOR SVG LOGOS
-       ========================================================================= */
-    function detectBrandTheme(sm, brand) {
-      if (sm && sm.theme) {
-        const t = String(sm.theme).toLowerCase().trim();
-        if (BRAND_ACCENTS[t]) return t;
+    async function resolveTargetPath(portalType) {
+      const candidates = PORTAL_TARGETS[portalType] || [];
+      if (!candidates.length) return '#';
+
+      /* If opened locally via file://, navigate directly to primary filename */
+      if (window.location.protocol === 'file:') {
+        return buildTargetUrl(candidates[0]);
       }
-      const haystack = [
-        brand && brand.id,
-        brand && brand.name,
-        sm && sm.brandId,
-        sm && sm.name,
-        sm && sm.displayTitle,
-        sm && sm.headerBadge
-      ].filter(Boolean).join(' ').toLowerCase();
 
-      if (haystack.indexOf('haval') !== -1 || haystack.indexOf('h6') !== -1 || haystack.indexOf('jolion') !== -1) return 'haval';
-      if (haystack.indexOf('ora') !== -1 || haystack.indexOf('good cat') !== -1) return 'ora';
-      if (haystack.indexOf('tank') !== -1) return 'tank';
-      if (haystack.indexOf('wey') !== -1) return 'wey';
-      if (haystack.indexOf('poer') !== -1 || haystack.indexOf('sahar') !== -1) return 'poer';
-      return 'gwm';
-    }
-
-    function getBrandLogoSvg() {
-      return '';
-    }
-
-    /* =========================================================================
-       4. DYNAMIC INTERVALS & LABOR HOURS
-       ========================================================================= */
-    function getSubIntervals(sm) {
-      const stepKm = Math.max(1000, Math.round(pNum(sm && sm.intervalKm) || 10000));
-      const stepMo = Math.max(1, Math.round(pNum(sm && sm.intervalMonths) || 6));
-      const count = Math.min(12, Math.max(4, Math.round(pNum(sm && sm.intervalCount) || 10)));
-      return Array.from({ length: count }, function(_, i) {
-        const km = stepKm * (i + 1);
-        const kVal = km / 1000;
-        return {
-          km: km,
-          mo: stepMo * (i + 1),
-          label: (Number.isInteger(kVal) ? kVal : kVal.toFixed(1)) + 'k'
-        };
-      });
-    }
-
-    function getLaborHours(sm, colCnt) {
-      const rate = (DB && DB.meta && pNum(DB.meta.laborRate)) || 600;
-      const out = [];
-      for (let i = 0; i < colCnt; i++) {
-        if (sm.laborFrt && sm.laborFrt[i] !== null && sm.laborFrt[i] !== undefined && sm.laborFrt[i] !== '') {
-          out.push(pNum(sm.laborFrt[i]).toFixed(1));
-        } else {
-          out.push((pNum(sm.laborCost && sm.laborCost[i]) / rate).toFixed(1));
-        }
+      /* On GitHub Pages / HTTP(S), check which filename exists to prevent 404 */
+      for (let i = 0; i < candidates.length; i++) {
+        try {
+          const res = await fetch(candidates[i], { method: 'HEAD', cache: 'no-store' });
+          if (res.ok) return buildTargetUrl(candidates[i]);
+        } catch (e) {}
       }
-      return out;
+      return buildTargetUrl(candidates[0]);
     }
 
-    /* =========================================================================
-       5. RICH DEFAULT FALLBACK DATABASE (ALL 5 BRANDS + EV 15k/12m)
-       ========================================================================= */
-    function createDefaultDB() {
-      const ALL_I = ['I','I','I','I','I','I','I','I','I','I'];
-      const ALL_L = ['L','L','L','L','L','L','L','L','L','L'];
-      return {
-        schemaVersion: 2,
-        updatedAt: new Date().toISOString(),
-        meta: {
-          updatedDateTh: '9 พฤศจิกายน 2569',
-          updatedDateEn: '9 November 2026',
-          laborRate: 600,
-          remarks: [
-            'ราคา ณ วันที่ 9 พฤศจิกายน 2569 / This price is updated as of 9 November 2026.',
-            'ราคานี้ยังไม่รวมภาษีมูลค่าเพิ่ม (VAT) 7% / Price not include VAT 7%',
-            'คำนวณอัตราค่าแรง 600 บาทต่อชั่วโมง ราคา ณ วันที่ 9 พฤศจิกายน 2569 / Labor rate 600 THB per hour as of 9 November 2026.',
-            'บริษัทขอสงวนสิทธิ์ในการเปลี่ยนแปลงรายละเอียดใดๆ โดยไม่จำเป็นต้องมีการแจ้งให้ทราบล่วงหน้า / Company reserves the rights to subject any changes without prior notice.',
-            'R = เปลี่ยน C = ทำความสะอาด I = ตรวจสอบ L = หล่อลื่น / R = Replace, C = Clean, I = Inspect, L = Lubricate'
-          ]
-        },
-        brands: [
-          { id: 'haval', name: 'HAVAL', subtitle: 'SUV & Hybrid' },
-          { id: 'ora',   name: 'ORA',   subtitle: 'Electric & Hybrid' },
-          { id: 'tank',  name: 'TANK',  subtitle: 'Off-Road SUV' },
-          { id: 'wey',   name: 'WEY',   subtitle: 'Luxury Intelligent' },
-          { id: 'poer',  name: 'POER',  subtitle: 'Premium Pickup' }
-        ],
-        models: [
-          { id: 'haval-h6',     brandId: 'haval', name: 'H6' },
-          { id: 'ora-5',        brandId: 'ora',   name: 'ORA 5' },
-          { id: 'ora-good-cat', brandId: 'ora',   name: 'ORA Good Cat' },
-          { id: 'tank-300',     brandId: 'tank',  name: 'TANK 300' },
-          { id: 'wey-g9',       brandId: 'wey',   name: 'WEY G9' },
-          { id: 'poer-sahar',   brandId: 'poer',  name: 'POER SAHAR' }
-        ],
-        subModels: [
-          {
-            id: 'haval-h6-hev-facelift', brandId: 'haval', modelId: 'haval-h6',
-            name: 'HAVAL H6 HEV (Facelift)', displayTitle: 'HAVAL H6 HEV (Facelift)', headerBadge: 'HAVAL',
-            status: 'published', intervalKm: 10000, intervalMonths: 6, intervalCount: 10,
-            laborFrt: [1.2,1.6,1.2,2.5,1.2,1.9,1.2,3.1,1.2,1.6],
-            laborCost: [720,960,720,1500,720,1140,720,1860,720,960],
-            parts: [
-              { nameTh: 'น้ำมันเครื่องสังเคราะห์ SN 0W20', nameEn: 'Engine Oil Fully Synthetic 0W-20 SN', qty: '4.0 L', prices: [1132,1132,1132,1132,1132,1132,1132,1132,1132,1132] },
-              { nameTh: 'แหวนรองน็อตอ่างน้ำมันเครื่อง', nameEn: 'Gasket Drain Plug', qty: '1', prices: [46,46,46,46,46,46,46,46,46,46] },
-              { nameTh: 'ไส้กรองน้ำมันเครื่อง', nameEn: 'Oil Filter', qty: '1', prices: [222,222,222,222,222,222,222,222,222,222] },
-              { nameTh: 'ไส้กรองอากาศ', nameEn: 'Air Filter', qty: '1', prices: [null,1140,null,1140,null,1140,null,1140,null,1140] },
-              { nameTh: 'ไส้กรองแอร์', nameEn: 'A/C Cabin Air Cleaner', qty: '1', prices: [null,480,null,480,null,480,null,480,null,480] },
-              { nameTh: 'หัวเทียน', nameEn: 'Spark Plug', qty: '4', prices: [null,null,null,1560,null,null,null,1560,null,null] },
-              { nameTh: 'น้ำมันเบรก', nameEn: 'Brake Fluid', qty: '0.8 L', prices: [null,null,null,333,null,null,null,333,null,null] },
-              { nameTh: 'น้ำมันเกียร์ DHT', nameEn: 'DHTF', qty: '2.9 L', prices: [null,null,null,null,null,1884,null,null,null,null] },
-              { nameTh: 'แหวนรองน็อตถ่ายน้ำมันเกียร์', nameEn: 'DHT Gasket Drain Plug', qty: '1', prices: [null,null,null,null,null,45,null,null,null,null] },
-              { nameTh: 'น้ำยาหล่อเย็นเครื่องยนต์', nameEn: 'Coolant', qty: '11.5 L', prices: [null,null,null,null,null,null,null,2016,null,null] }
-            ],
-            checkups: [
-              { nameTh: 'สลับยาง', nameEn: 'Tire Rotation', statuses: [null,'R',null,'R',null,'R',null,'R',null,'R'] },
-              { nameTh: 'แรงดันลมยางและการสึกหรอของยาง', nameEn: 'Tyre Pressure And Wear', statuses: ALL_I },
-              { nameTh: 'ไส้กรองคาร์นิสเตอร์', nameEn: 'Canister Filter', statuses: [null,null,'C',null,null,'C',null,null,'C',null] },
-              { nameTh: 'วาล์วปีกผีเสื้อ', nameEn: 'Throttle Valve', statuses: [null,null,null,'C',null,null,null,'C',null,null] },
-              { nameTh: 'จานเบรก', nameEn: 'Brake Disc', statuses: ALL_I },
-              { nameTh: 'ยางกันฝุ่นและลูกหมาก', nameEn: 'Ball joint and dust cover', statuses: ALL_I },
-              { nameTh: 'หม้อน้ำ(สภาพภายนอก)', nameEn: 'Radiator (appearance)', statuses: ALL_I },
-              { nameTh: 'แบตเตอรี่ 12V', nameEn: '12 V Battery', statuses: ALL_I },
-              { nameTh: 'ซันรูฟ', nameEn: 'Sunroof', statuses: ['L','I','I','I','I','I','I','I','I','I'] },
-              { nameTh: 'สถานะของแบตเตอรี่ไฮบริด', nameEn: 'SOH of Power battery', statuses: ALL_I },
-              { nameTh: 'การรั่วซึม', nameEn: 'Leakages', statuses: ALL_I },
-              { nameTh: 'ระบบส่องสว่าง', nameEn: 'Lights System', statuses: ALL_I }
-            ]
-          },
-          {
-            id: 'ora-5-hev', brandId: 'ora', modelId: 'ora-5',
-            name: 'ORA 5 HEV', displayTitle: 'ORA 5 HEV', headerBadge: 'ORA',
-            status: 'published', intervalKm: 10000, intervalMonths: 6, intervalCount: 10,
-            laborFrt: [1.2,1.6,1.2,2.5,1.2,1.9,1.2,3.1,1.2,1.6],
-            laborCost: [720,960,720,1500,720,1140,720,1860,720,960],
-            parts: [
-              { nameTh: 'น้ำมันเครื่องสังเคราะห์ SN 0W20', nameEn: 'Engine Oil Fully Synthetic SN 0W-20 4L.', qty: '4.0 L', prices: [1132,1132,1132,1132,1132,1132,1132,1132,1132,1132] },
-              { nameTh: 'ไส้กรองน้ำมันเครื่อง', nameEn: 'Oil Filter', qty: '1', prices: [222,222,222,222,222,222,222,222,222,222] },
-              { nameTh: 'แหวนรองน็อตถ่ายน้ำมันเครื่อง', nameEn: 'Gasket Drain Plug', qty: '1', prices: [46,46,46,46,46,46,46,46,46,46] },
-              { nameTh: 'ไส้กรองอากาศ', nameEn: 'AIR FILTER ELEMENT', qty: '1', prices: [null,560,null,560,null,560,null,560,null,560] },
-              { nameTh: 'ไส้กรองแอร์', nameEn: 'A/C Filter', qty: '1', prices: [null,480,null,480,null,480,null,480,null,480] },
-              { nameTh: 'หัวเทียน', nameEn: 'Spark Plug', qty: '1', prices: [null,null,null,1560,null,null,null,1560,null,null] },
-              { nameTh: 'น้ำมันเบรก', nameEn: 'Brake Fluid (1L)', qty: '0.85', prices: [null,null,null,999,null,null,null,999,null,null] },
-              { nameTh: 'น้ำมันเกียร์', nameEn: 'Reducer oil EV-30', qty: '2.1 L', prices: [null,null,null,null,null,390,null,null,null,null] },
-              { nameTh: 'แหวนรองน้ำมันเกียร์', nameEn: 'Oil Drainage bolt', qty: '1', prices: [null,null,null,null,null,85,null,null,null,null] },
-              { nameTh: 'น้ำยาหล่อเย็น 4 KG', nameEn: 'Coolant (LEC-II-35) 4 KG', qty: '8 L', prices: [null,null,null,null,null,null,null,1160,null,null] },
-              { nameTh: 'น้ำยาหล่อเย็น 1.5 KG', nameEn: 'Coolant (LEC-II-35) 1.5 KG', qty: '4.5 L', prices: [null,null,null,null,null,null,null,653,null,null] }
-            ],
-            checkups: [
-              { nameTh: 'วาล์วปีกผีเสื้อ', nameEn: '', statuses: [null,'C',null,'C',null,'C',null,'C',null,'C'] },
-              { nameTh: 'น็อตและโบลต์', nameEn: '', statuses: ALL_I },
-              { nameTh: 'จานเบรก', nameEn: '', statuses: ALL_I },
-              { nameTh: 'สลับยาง', nameEn: '', statuses: [null,'R',null,'R',null,'R',null,'R',null,'R'] },
-              { nameTh: 'สถานะของแบตเตอรี่ไฮบริด', nameEn: '', statuses: ALL_I }
-            ]
-          },
-          {
-            id: 'ora-good-cat-ev', brandId: 'ora', modelId: 'ora-good-cat',
-            name: 'ORA Good Cat (EV)', displayTitle: 'ORA Good Cat (EV)', headerBadge: 'ORA',
-            status: 'published', intervalKm: 15000, intervalMonths: 12, intervalCount: 10,
-            laborFrt: [0.6,1.0,0.6,1.5,0.6,1.0,0.6,1.5,0.6,1.0],
-            laborCost: [360,600,360,900,360,600,360,900,360,600],
-            parts: [
-              { nameTh: 'ไส้กรองแอร์', nameEn: 'A/C Filter', qty: '1', prices: [480,480,480,480,480,480,480,480,480,480] },
-              { nameTh: 'น้ำมันเบรก (1.0 ลิตร)', nameEn: 'Brake Fluid DOT4', qty: '1 L', prices: [null,333,null,333,null,333,null,333,null,333] },
-              { nameTh: 'น้ำยาหม้อน้ำ (4.0 ลิตร)', nameEn: 'HV Battery Coolant', qty: '3', prices: [null,null,null,2016,null,null,null,2016,null,null] },
-              { nameTh: 'น้ำมันเกียร์ชุดขับเคลื่อนไฟฟ้า', nameEn: 'EV Reducer Gear Oil', qty: '1', prices: [null,null,null,1160,null,null,null,1160,null,null] }
-            ],
-            checkups: [
-              { nameTh: 'สถานะแบตเตอรี่แรงดันสูง (SOH)', nameEn: 'HV Battery SOH', statuses: ALL_I },
-              { nameTh: 'ชุดสายไฟแรงดันสูงและพอร์ตชาร์จ', nameEn: 'HV Harness & Charging Port', statuses: ALL_I },
-              { nameTh: 'สลับยาง', nameEn: 'Tire Rotation', statuses: ['R','R','R','R','R','R','R','R','R','R'] },
-              { nameTh: 'จานเบรกและผ้าเบรก', nameEn: 'Brake Disc & Pad', statuses: ALL_I }
-            ]
-          },
-          {
-            id: 'tank-300-diesel-2wd', brandId: 'tank', modelId: 'tank-300',
-            name: 'TANK 300 Diesel (2WD)', displayTitle: 'TANK 300 Diesel (2WD)', headerBadge: 'GWM TANK',
-            status: 'published', intervalKm: 10000, intervalMonths: 6, intervalCount: 10,
-            laborFrt: null,
-            laborCost: [420,1320,420,1320,480,1320,420,2700,420,1380],
-            parts: [
-              { partCode: '88ALAD000294', nameTh: 'น้ำมันเครื่อง E24D (5W-30) 5 ลิตร', nameEn: 'Engine Oil E24D (5W-30) 5 L', qty: '5.2 L', prices: [1860,1860,1860,1860,1860,1860,1860,1860,1860,1860] },
-              { partCode: '1017110XEN01', nameTh: 'ไส้กรองน้ำมันเครื่อง', nameEn: 'Engine Oil Filter', qty: '1', prices: [260,260,260,260,260,260,260,260,260,260] },
-              { partCode: '1009305XEC06', nameTh: 'ปลั๊ก และแหวนรองอ่างน้ำมันเครื่อง', nameEn: 'Oil pan plug and washer', qty: '1', prices: [46,46,46,46,46,46,46,46,46,46] },
-              { partCode: '1111402XED96', nameTh: 'ไส้กรองน้ำมันเชื้อเพลิง', nameEn: 'Fuel Filter', qty: '1', prices: [null,750,null,750,null,750,null,750,null,750] },
-              { partCode: '1109103XKM01A', nameTh: 'ไส้กรองอากาศ', nameEn: 'Air Filter', qty: '1', prices: [null,778,null,778,null,778,null,778,null,778] },
-              { partCode: '', nameTh: 'ไส้กรองแอร์', nameEn: 'A/C Filter', qty: '1', prices: [null,480,null,480,null,480,null,480,null,480] },
-              { partCode: 'ALAD000800', nameTh: 'น้ำมันเกียร์ทรานสเฟอร์ Dexron III', nameEn: 'Transfer Case Oil Dexron III', qty: '1.5 L', prices: [null,null,null,null,1732,null,null,null,null,1732] },
-              { partCode: '88884823119FE', nameTh: 'น้ำมันเฟืองท้ายเพลาหน้า/หลัง 9FE 75W-90 1 ลิตร', nameEn: 'Front/Rear differential oil 9FE 75W-90 (1L)', qty: '3.45 L', prices: [null,null,null,null,null,null,null,1700,null,null] },
-              { partCode: 'ALAD000400', nameTh: 'น้ำมันเกียร์ ATF 9 4 ลิตร', nameEn: 'Transmission oil ATF 9 (4 L)', qty: '6 L', prices: [null,null,null,null,null,null,null,3500,null,null] },
-              { partCode: '1701035-001', nameTh: 'แหวนรองน้ำมันเกียร์', nameEn: 'PLAIN WASHER', qty: '2', prices: [null,null,null,null,null,null,null,90,null,null] },
-              { partCode: 'M01C0002006_2', nameTh: 'น้ำยาหล่อเย็นเครื่องยนต์', nameEn: 'Engine Coolant', qty: '9.6 L', prices: [null,null,null,null,null,null,null,2016,null,null] },
-              { partCode: 'M01MW023003_2', nameTh: 'น้ำมันเบรก', nameEn: 'Brake fluid', qty: '0.95 L', prices: [null,null,null,null,null,null,null,333,null,null] },
-              { partCode: '1021801XED10', nameTh: 'สายพานไทม์มิ่งเครื่องยนต์', nameEn: 'Timing belt', qty: '1', prices: [null,null,null,null,null,null,null,1835,null,null] }
-            ],
-            checkups: [
-              { nameTh: 'น็อตและโบลต์', nameEn: '', statuses: ALL_I },
-              { nameTh: 'จานเบรก', nameEn: '', statuses: ALL_I },
-              { nameTh: 'ซันรูฟ', nameEn: '', statuses: ALL_L },
-              { nameTh: 'สลับยาง', nameEn: '', statuses: [null,'R',null,'R',null,'R',null,'R',null,'R'] },
-              { nameTh: 'สายพานไดชาร์จ', nameEn: '', isSpan: true, spanTh: 'ตรวจเช็กสภาพทุกๆ 2 ปี หรือ 20,000 กิโลเมตร และเปลี่ยนหากจำเป็น', spanEn: 'Inspect every 2 years or 20,000 km and replace if necessary.', statuses: Array(10).fill(null) }
-            ]
-          },
-          {
-            id: 'wey-g9', brandId: 'wey', modelId: 'wey-g9',
-            name: 'WEY G9', displayTitle: 'WEY G9', headerBadge: 'WEY',
-            status: 'published', intervalKm: 10000, intervalMonths: 6, intervalCount: 10,
-            laborFrt: null,
-            laborCost: [720,960,720,1500,720,1140,720,1860,720,960],
-            parts: [
-              { nameTh: 'น้ำมันเครื่องสังเคราะห์ 0W-20 SN 4 ลิตร', nameEn: 'Engine Oil Fully Synthetic 0W-20 SN, 4L', qty: '4L', prices: [1132,1132,1132,1132,1132,1132,1132,1132,1132,1132] },
-              { nameTh: 'แหวนรองน็อตถ่ายน้ำมันเครื่อง', nameEn: 'Combination Washer', qty: '1', prices: [46,46,46,46,46,46,46,46,46,46] },
-              { nameTh: 'ไส้กรองน้ำมันเครื่อง', nameEn: 'Oil Filter', qty: '1', prices: [222,222,222,222,222,222,222,222,222,222] },
-              { nameTh: 'ไส้กรองแอร์', nameEn: 'FILTER ,A/C', qty: '1', prices: [null,480,null,480,null,480,null,480,null,480] },
-              { nameTh: 'ไส้กรองอากาศ', nameEn: 'Air Filter', qty: '1', prices: [null,null,950,null,null,950,null,null,950,null] },
-              { nameTh: 'หัวเทียน', nameEn: 'Spark Plug', qty: '4', prices: [null,null,null,null,1560,null,null,null,null,1560] },
-              { nameTh: 'น้ำมันเฟืองท้าย 1 ลิตร', nameEn: 'Differential Gear Oil (GL-4 75W), 1L', qty: '1', prices: [null,null,null,null,900,null,null,null,null,900] },
-              { nameTh: 'น้ำมันเบรก 1 ลิตร', nameEn: 'Brake Fluid, 1L', qty: '2', prices: [null,null,null,null,null,null,null,666,null,null] },
-              { nameTh: 'น้ำมันเกียร์ออโต้ 4 ลิตร', nameEn: 'ATF9 Transmission Oil, 4L', qty: '2', prices: [null,null,null,null,null,null,null,3500,null,null] },
-              { nameTh: 'แหวนรองน็อตถ่ายน้ำมันเกียร์', nameEn: 'DHT Gasket Drain Plug', qty: '1', prices: [null,null,null,null,null,null,null,143,null,null] },
-              { nameTh: 'น้ำยาหล่อเย็นเครื่องยนต์ 4 ลิตร', nameEn: 'Coolant, 4L', qty: '3', prices: [null,null,null,null,null,null,null,2016,null,null] }
-            ],
-            checkups: [
-              { nameTh: 'น็อตและโบลต์', nameEn: '', statuses: ALL_I },
-              { nameTh: 'จานเบรก', nameEn: '', statuses: ALL_I },
-              { nameTh: 'สลับยาง', nameEn: '', statuses: ['I','R','I','R','I','R','I','R','I','R'] },
-              { nameTh: 'ซันรูฟ', nameEn: '', statuses: ALL_L },
-              { nameTh: 'สถานะของแบตเตอรี่', nameEn: '', statuses: ALL_I }
-            ]
-          },
-          {
-            id: 'poer-sahar-hev', brandId: 'poer', modelId: 'poer-sahar',
-            name: 'POER SAHAR (HEV)', displayTitle: 'POER SAHAR (HEV)', headerBadge: 'POER SAHAR',
-            status: 'published', intervalKm: 10000, intervalMonths: 6, intervalCount: 10,
-            laborFrt: null,
-            laborCost: [720,960,720,1500,960,1260,720,1860,720,1080],
-            parts: [
-              { nameTh: 'น้ำมันเครื่องสังเคราะห์ SN 0W20', nameEn: 'ENGINE OIL EN D2 0W-20 4L', qty: '5.9 L', prices: [1698,1698,1698,1698,1698,1698,1698,1698,1698,1698] },
-              { nameTh: 'แหวนรองน็อตถ่ายน้ำมันเครื่อง', nameEn: 'COMBINATION WASHER (Oil washer)', qty: '1', prices: [46,46,46,46,46,46,46,46,46,46] },
-              { nameTh: 'ไส้กรองน้ำมันเครื่อง', nameEn: 'Oil Filter', qty: '1', prices: [368,368,368,368,368,368,368,368,368,368] },
-              { nameTh: 'ไส้กรองน้ำมันเชื้อเพลิง', nameEn: 'FUEL FILTER ASSY', qty: '1', prices: [695,695,695,695,695,695,695,695,695,695] },
-              { nameTh: 'ไส้กรองอากาศ', nameEn: 'AIR FILTER ELEMENT', qty: '1', prices: [null,778,null,778,null,778,null,778,null,778] },
-              { nameTh: 'ไส้กรองแอร์', nameEn: '(AC Filter) FILTER ASSY', qty: '1', prices: [null,480,null,480,null,480,null,480,null,480] },
-              { nameTh: 'หัวเทียน', nameEn: 'SPARK PLUG ASSY', qty: '4', prices: [null,null,null,2400,null,null,null,2400,null,null] },
-              { nameTh: 'น้ำมันเบรก 1 ลิตร', nameEn: 'BRAKE FLUID DOT4 HYDRAULAN 404 1L', qty: '0.9 L', prices: [null,null,null,333,null,null,null,333,null,null] },
-              { nameTh: 'น้ำมันเกียร์', nameEn: 'ATF9 TRANSMISSION LUBRICANT 4L', qty: '11.2 L', prices: [null,null,null,5250,null,null,null,5250,null,null] },
-              { nameTh: 'แหวนรองน็อตถ่ายน้ำมันเกียร์', nameEn: 'PLAIN WASHER', qty: '1', prices: [null,null,null,45,null,null,null,45,null,null] },
-              { nameTh: 'ตัวกรองแรงดัน', nameEn: 'PRESSURE FILTER', qty: '1', prices: [null,null,null,650,null,null,null,650,null,null] },
-              { nameTh: 'น้ำมันเกียร์ทรานสเฟอร์', nameEn: 'Transfer Case Oil (Mercon LV) import', qty: '1.7', prices: [null,null,null,null,910,null,null,null,null,910] },
-              { nameTh: 'น้ำมันเฟืองท้าย หน้า/หลัง', nameEn: 'Differential Gear Oil (Dual 9FE 75W-90)', qty: '3.45', prices: [null,null,null,null,1700,null,null,null,null,null] },
-              { nameTh: 'น้ำยาหล่อเย็นเครื่องยนต์', nameEn: 'COOLANT PRE-MIXED GLYSANTIN G30 4L', qty: '14.9', prices: [null,null,null,null,null,null,null,1344,null,null] }
-            ],
-            checkups: [
-              { nameTh: 'สลับยาง', nameEn: '', statuses: [null,'R',null,'R',null,'R',null,'R',null,'R'] },
-              { nameTh: 'แรงดันลมยางและการสึก', nameEn: '', statuses: ALL_I },
-              { nameTh: 'ไส้กรองคาร์นิสเตอร์', nameEn: '', statuses: [null,null,'C',null,null,'C',null,null,'C',null] },
-              { nameTh: 'สถานะของแบตเตอรี่ไฮบริด', nameEn: '', statuses: ALL_I },
-              { nameTh: 'ระบบส่องสว่าง', nameEn: '', statuses: ALL_I }
-            ]
-          }
-        ]
-      };
+    let navigating = false;
+    async function openPortal(ev, portalType) {
+      if (ev) ev.preventDefault();
+      if (navigating) return false;
+      navigating = true;
+
+      try {
+        const dest = await resolveTargetPath(portalType);
+        window.location.href = dest;
+      } catch (e) {
+        navigating = false;
+        showToast('ไม่พบไฟล์หน้าปลายทาง กรุณาตรวจสอบชื่อไฟล์ partner.html / customer.html');
+      }
+      return false;
     }
 
-    function normalizeDB(raw) {
-      const def = createDefaultDB();
-      if (!raw || typeof raw !== 'object') return def;
-      const brands = toArr(raw.brands, def.brands);
-      const models = toArr(raw.models, def.models);
-      const pmById = {};
-      toArr(raw.partsMaster, []).forEach(function(pm) {
-        if (pm && pm.id) pmById[pm.id] = pm;
-      });
-      const subModels = toArr(raw.subModels, def.subModels).map(function(sm) {
-        const ivCnt = Math.min(12, Math.max(4, Math.round(pNum(sm.intervalCount) || 10)));
-        return {
-          id: sm.id,
-          brandId: sm.brandId,
-          modelId: sm.modelId,
-          theme: sm.theme || '',
-          name: sm.name || sm.displayTitle || '',
-          displayTitle: sm.displayTitle || sm.name || '',
-          headerBadge: sm.headerBadge || '',
-          status: sm.status || 'published',
-          intervalKm: Math.max(1000, Math.round(pNum(sm.intervalKm) || 10000)),
-          intervalMonths: Math.max(1, Math.round(pNum(sm.intervalMonths) || 6)),
-          intervalCount: ivCnt,
-          laborFrt: Array.isArray(sm.laborFrt) ? sm.laborFrt.slice(0, ivCnt) : null,
-          laborCost: Array.from({ length: ivCnt }, function(_, i) { return pNum(sm.laborCost && sm.laborCost[i]); }),
-          remarks: Array.isArray(sm.remarks) ? sm.remarks : null,
-          parts: toArr(sm.parts, []).map(function(p) {
-            let qtyText = '1';
-            if (p.qty != null && String(p.qty).trim() !== '') qtyText = String(p.qty);
-            else if (p.qtyNum != null) qtyText = p.qtyUnit ? (p.qtyNum + ' ' + p.qtyUnit) : String(p.qtyNum);
-            const pmRef = p.partId ? pmById[p.partId] : null;
-            const partCode = String(p.partCode || p.code || (pmRef && (pmRef.code || pmRef.partCode)) || '').trim();
-            return {
-              partCode: partCode,
-              nameTh: p.nameTh || '',
-              nameEn: p.nameEn || '',
-              qty: qtyText,
-              prices: Array.from({ length: ivCnt }, function(_, i) {
-                const v = p.prices ? p.prices[i] : null;
-                return (v !== null && v !== undefined && v !== '') ? pNum(v) : null;
-              })
-            };
-          }),
-          checkups: toArr(sm.checkups, []).map(function(c) {
-            return {
-              nameTh: cleanCheckupNameTh(c.nameTh),
-              nameEn: cleanCheckupNameEn(c.nameEn),
-              isSpan: !!c.isSpan,
-              spanTh: cleanCheckupNameTh(c.spanTh),
-              spanEn: cleanCheckupNameEn(c.spanEn),
-              statuses: Array.from({ length: ivCnt }, function(_, i) { return (c.statuses && c.statuses[i]) || null; })
-            };
-          })
-        };
-      });
-
-      return {
-        schemaVersion: 2,
-        updatedAt: raw.updatedAt || new Date().toISOString(),
-        meta: Object.assign({}, def.meta, raw.meta || {}),
-        brands: brands.length ? brands : def.brands,
-        models: models.length ? models : def.models,
-        subModels: subModels.length ? subModels : def.subModels
-      };
+    /* Optional lightweight status refresh from cache or SharePoint (non-blocking) */
+    function applyStatusMeta(db) {
+      if (!db || typeof db !== 'object') return;
+      const visibleCount = Array.isArray(db.subModels)
+        ? db.subModels.filter(function(s) { return s && s.status !== 'draft'; }).length
+        : 0;
+      const badge = document.getElementById('statusBadge');
+      const statusText = document.getElementById('statusText');
+      if (visibleCount > 0 && badge && statusText) {
+        badge.classList.add('live');
+        statusText.textContent = 'พร้อมใช้งาน • ' + visibleCount + ' รุ่นย่อย';
+      }
+      if (db.meta && db.meta.updatedDateTh) {
+        document.getElementById('footerNote').textContent =
+          'GWM Thailand Aftersales • ข้อมูลมาตรฐาน ณ วันที่ ' + db.meta.updatedDateTh;
+      }
     }
 
-    /* =========================================================================
-       6. SHAREPOINT PAYLOAD DECODER & LIVE PULL
-       ========================================================================= */
     function decodeB64Utf8(b64) {
       const clean = String(b64 || '').replace(/\s+/g, '');
       const bin = atob(clean);
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return stripBom(new TextDecoder('utf-8').decode(bytes));
+      return new TextDecoder('utf-8').decode(bytes).replace(/^\uFEFF+/, '');
     }
 
-    function decodeSharePointPayload(raw) {
+    function decodePayload(raw) {
       let d = raw;
       for (let i = 0; i < 5; i++) {
         if (typeof d === 'string') {
-          const t = stripBom(d).trim();
+          const t = d.replace(/^\uFEFF+/, '').trim();
           if (!t) return null;
           try { d = JSON.parse(t); continue; } catch (e) {
             try { d = JSON.parse(decodeB64Utf8(t)); continue; } catch (e2) { return null; }
@@ -2144,919 +638,51 @@
       return d;
     }
 
-    function getVisibleSubModels() {
-      return (DB && DB.subModels ? DB.subModels : []).filter(function(s) { return s.status !== 'draft'; });
-    }
-
-    async function pullRemoteData(silent) {
-      setSyncPill('loading', 'กำลังซิงก์...', 'กำลังเชื่อมต่อ SharePoint');
-      const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-      const timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 15000) : null;
-      try {
-        const opts = { method: 'GET', mode: 'cors' };
-        if (ctrl) opts.signal = ctrl.signal;
-        const res = await fetch(REMOTE_PULL_URL, opts);
-        if (timer) clearTimeout(timer);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const text = await res.text();
-        const decoded = decodeSharePointPayload(text);
-        if (!decoded || (!decoded.subModels && !decoded.brands)) {
-          throw new Error('ข้อมูล JSON ไม่ครบถ้วน');
-        }
-        DB = normalizeDB(decoded);
-        try { localStorage.setItem(DB_KEY, JSON.stringify(DB)); } catch (e) {}
-        setSyncPill('', 'อัปเดตล่าสุด', 'ซิงก์สำเร็จเมื่อ ' + new Date().toLocaleTimeString('th-TH'));
-        renderCurrentView();
-        if (!silent) showToast('อัปเดตข้อมูลล่าสุดจาก SharePoint แล้ว');
-      } catch (err) {
-        if (timer) clearTimeout(timer);
-        const reason = (err && err.name === 'AbortError')
-          ? 'Timeout 15s'
-          : (err && err.message ? err.message : 'เชื่อมต่อไม่ได้');
-        setSyncPill('offline', 'แคชในเครื่อง', 'ซิงก์ไม่สำเร็จ: ' + reason);
-        if (!silent) showToast('ใช้ข้อมูลแคช (' + reason + ')');
-      }
-    }
-
-    /* =========================================================================
-       7. VIEW 1: 3-STEP VEHICLE SELECTOR
-       ========================================================================= */
-    function renderLanding() {
-      const visibleSubs = getVisibleSubModels();
-      const heroCnt = document.getElementById('heroAllCount');
-      if (heroCnt) heroCnt.textContent = visibleSubs.length + ' รุ่น';
-      document.getElementById('landingFooterDate').textContent =
-        'ข้อมูลราคามาตรฐาน ณ วันที่ ' + ((DB.meta && DB.meta.updatedDateTh) || '9 พฤศจิกายน 2569');
-
-      document.getElementById('brandGrid').innerHTML = DB.brands.map(function(b) {
-        const modelsOfBrand = DB.models.filter(function(m) { return m.brandId === b.id; });
-        const isAct = b.id === selectedBrandId;
-        const eid = encArg(b.id);
-        const themeKey = detectBrandTheme(null, b);
-        const accent = BRAND_ACCENTS[themeKey] || BRAND_ACCENTS.gwm;
-        return '<button class="pick-card brand-accent-card ' + (isAct ? 'active' : '') + '" style="--card-accent:' + accent + '" onclick="selectBrand(decodeURIComponent(\'' + eid + '\'))">' +
-          '<div class="pick-top">' +
-            '<span class="pick-brand-wrap"><span class="brand-dot"></span><span class="pick-name">' + esc(b.name) + '</span></span>' +
-            '<span class="pick-badge">' + modelsOfBrand.length + ' รุ่น</span>' +
-          '</div>' +
-          '<div class="pick-desc">' + esc(b.subtitle || '') + '</div>' +
-        '</button>';
-      }).join('');
-
-      const stepModelWrap = document.getElementById('stepModelWrap');
-      const stepSubWrap = document.getElementById('stepSubModelWrap');
-      if (!selectedBrandId) {
-        stepModelWrap.classList.add('hidden');
-        stepSubWrap.classList.add('hidden');
-        return;
-      }
-
-      const activeBrand = DB.brands.find(function(b) { return b.id === selectedBrandId; });
-      const activeAccent = BRAND_ACCENTS[detectBrandTheme(null, activeBrand)] || BRAND_ACCENTS.gwm;
-      document.getElementById('modelStepLabel').textContent = activeBrand ? ('— ' + activeBrand.name) : '(Model)';
-      stepModelWrap.classList.remove('hidden');
-
-      const models = DB.models.filter(function(m) { return m.brandId === selectedBrandId; });
-      if (!models.length) {
-        document.getElementById('modelGrid').innerHTML = '<div class="empty-state" style="grid-column:1/-1;">กำลังอัปเดตข้อมูลรุ่นรถยนต์ในแบรนด์นี้</div>';
-        stepSubWrap.classList.add('hidden');
-        return;
-      }
-
-      document.getElementById('modelGrid').innerHTML = models.map(function(m) {
-        const subsCount = visibleSubs.filter(function(s) { return s.modelId === m.id; }).length;
-        const isAct = m.id === selectedModelId;
-        const eid = encArg(m.id);
-        return '<button class="pick-card ' + (isAct ? 'active' : '') + '" style="--card-accent:' + activeAccent + '" onclick="selectModel(decodeURIComponent(\'' + eid + '\'))">' +
-          '<div class="pick-top"><span class="pick-name">' + esc(m.name) + '</span><span class="pick-badge">' + subsCount + ' รุ่นย่อย</span></div>' +
-          '<div class="pick-desc">' + (subsCount ? 'คลิกเพื่อเลือกรุ่นย่อย' : 'รออัปเดตตารางราคา') + '</div>' +
-        '</button>';
-      }).join('');
-
-      if (!selectedModelId) {
-        stepSubWrap.classList.add('hidden');
-        return;
-      }
-
-      const activeModel = DB.models.find(function(m) { return m.id === selectedModelId; });
-      document.getElementById('subModelStepLabel').textContent = activeModel ? ('— ' + activeModel.name) : '(Sub-Model)';
-      stepSubWrap.classList.remove('hidden');
-
-      const subs = visibleSubs.filter(function(s) { return s.modelId === selectedModelId; });
-      if (!subs.length) {
-        document.getElementById('subModelGrid').innerHTML = '<div class="empty-state" style="grid-column:1/-1;">ยังไม่มีตารางบำรุงรักษาที่เผยแพร่สำหรับรุ่นนี้</div>';
-        return;
-      }
-
-      document.getElementById('subModelGrid').innerHTML = subs.map(function(s) {
-        const eid = encArg(s.id);
-        const stepKm = pNum(s.intervalKm) || 10000;
-        const stepMo = pNum(s.intervalMonths) || 6;
-        return '<button class="pick-card" style="--card-accent:' + activeAccent + '" onclick="openSubModel(decodeURIComponent(\'' + eid + '\'))">' +
-          '<div class="pick-top">' +
-            '<span class="pick-name" style="font-size:14.5px;">' + esc(s.displayTitle || s.name) + '</span>' +
-            (s.status === 'demo' ? '<span class="pick-badge demo">DEMO</span>' : '') +
-          '</div>' +
-          '<div class="pick-desc">เช็กระยะทุก ' + fNum(stepKm) + ' กม. / ' + stepMo + ' ด. • ' + s.parts.length + ' อะไหล่ • ' + s.checkups.length + ' รายการตรวจ</div>' +
-          '<div class="pick-cta">ดูตารางเบอร์อะไหล่ &amp; ดาวน์โหลด PDF →</div>' +
-        '</button>';
-      }).join('');
-    }
-
-    function selectBrand(id) {
-      selectedBrandId = id;
-      selectedModelId = null;
-      renderLanding();
-    }
-
-    function selectModel(id) {
-      selectedModelId = id;
-      renderLanding();
-      const el = document.getElementById('stepSubModelWrap');
-      if (el && !el.classList.contains('hidden')) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    /* =========================================================================
-       8. VIEW 2: MOBILE DUAL MODE + OFFICIAL A4 SHEET
-       ========================================================================= */
-    function setMobileMode(mode) {
-      document.body.classList.toggle('mob-mode-cards', mode === 'cards');
-      document.body.classList.toggle('mob-mode-table', mode === 'table');
-      document.getElementById('btnMobCards').classList.toggle('active', mode === 'cards');
-      document.getElementById('btnMobTable').classList.toggle('active', mode === 'table');
-    }
-
-    function selectMobileInterval(colIdx) {
-      mobileActiveCol = colIdx;
-      const sm = getVisibleSubModels().find(function(s) { return s.id === activeSubModelId; });
-      if (sm) renderMobileCards(sm);
-    }
-
-    function openSubModel(subId, keepState) {
-      const visible = getVisibleSubModels();
-      const sm = visible.find(function(s) { return s.id === subId; });
-      if (!sm) { goHome(); return; }
-
-      const changed = (activeSubModelId !== sm.id);
-      activeSubModelId = sm.id;
-      selectedBrandId = sm.brandId;
-      selectedModelId = sm.modelId;
-      if (!keepState || changed) {
-        highlightCol = -1;
-        mobileActiveCol = 0;
-      }
-
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set('submodel', sm.id);
-        window.history.replaceState({}, '', url.toString());
-      } catch (e) {}
-
-      document.getElementById('viewLanding').classList.add('hidden');
-      document.getElementById('viewTable').classList.remove('hidden');
-      document.getElementById('tableControls').classList.remove('hidden');
-
-      document.getElementById('quickSubModelSelect').innerHTML = visible.map(function(s) {
-        const br = DB.brands.find(function(b) { return b.id === s.brandId; });
-        return '<option value="' + esc(s.id) + '"' + (s.id === sm.id ? ' selected' : '') + '>' +
-          esc(br ? (br.name + ' — ') : '') + esc(s.displayTitle || s.name) + '</option>';
-      }).join('');
-
-      renderMobileCards(sm);
-      renderTableSheet(sm);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function toggleHighlightCol(colIdx) {
-      highlightCol = (highlightCol === colIdx) ? -1 : colIdx;
-      const sm = getVisibleSubModels().find(function(s) { return s.id === activeSubModelId; });
-      if (sm) renderTableSheet(sm);
-    }
-
-    function copyPartCode(code) {
-      if (!code) return;
-      const ta = document.createElement('textarea');
-      ta.value = code;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('คัดลอกเบอร์อะไหล่ ' + code + ' แล้ว');
-      } catch (e) {}
-      ta.remove();
-    }
-
-    function getPartnerRemarks(sm) {
-      const raw = (sm && sm.remarks && sm.remarks.length)
-        ? sm.remarks
-        : ((DB && DB.meta && Array.isArray(DB.meta.remarks)) ? DB.meta.remarks : []);
-      const filtered = [];
-      const legendLine = '• = เปลี่ยนอะไหล่ตามระยะ / Replace Part | R = เปลี่ยน, C = ทำความสะอาด, I = ตรวจสอบ, L = หล่อลื่น / R = Replace, C = Clean, I = Inspect, L = Lubricate';
-      filtered.push(legendLine);
-      raw.forEach(function(line) {
-        const s = String(line || '').trim();
-        if (!s) return;
-        const low = s.toLowerCase();
-        /* Exclude customer price / VAT / labor-rate lines from technical Partner sheet */
-        if (low.indexOf('vat') !== -1 || low.indexOf('ภาษีมูลค่าเพิ่ม') !== -1 || low.indexOf('อัตราค่าแรง') !== -1 || low.indexOf('labor rate') !== -1) return;
-        if (low.indexOf('r = เปลี่ยน') !== -1 || low.indexOf('r = replace') !== -1) return;
-        if (s.indexOf('ราคา ณ วันที่') !== -1) {
-          const updated = s.replace(/ราคา ณ วันที่/g, 'ข้อมูล ณ วันที่').replace(/This price is updated/gi, 'Updated');
-          filtered.push(updated);
-          return;
-        }
-        filtered.push(s);
-      });
-      return filtered;
-    }
-
-    /* --- MOBILE CARD VIEW (PARTNER: PART CODE + QTY, NO PRICES) --- */
-    function renderMobileCards(sm) {
-      const brandObj = DB.brands.find(function(b) { return b.id === sm.brandId; });
-      const themeKey = detectBrandTheme(sm, brandObj);
-      const mobView = document.getElementById('mobileCardView');
-      mobView.setAttribute('data-brand', themeKey);
-
-      const ivs = getSubIntervals(sm);
-      if (mobileActiveCol >= ivs.length) mobileActiveCol = 0;
-      const col = mobileActiveCol;
-
-      document.getElementById('mobModelTitle').textContent = sm.displayTitle || sm.name || '-';
-      document.getElementById('mobModelSub').textContent = 'เช็กระยะทุก ' + fNum(ivs[0].km) + ' กม. / ' + ivs[0].mo + ' เดือน';
-      const mobSvgEl = document.getElementById('mobBrandSvg'); if (mobSvgEl) mobSvgEl.innerHTML = '';
-
-      document.getElementById('mobPillStrip').innerHTML = ivs.map(function(iv, i) {
-        return '<button class="m-km-pill ' + (i === col ? 'active' : '') + '" onclick="selectMobileInterval(' + i + ')">' +
-          '<span class="mk1">' + fNum(iv.km) + ' กม.</span>' +
-          '<span class="mk2">' + iv.mo + ' เดือน</span>' +
-        '</button>';
-      }).join('');
-
-      const activeParts = [];
-      for (let i = 0; i < sm.parts.length; i++) {
-        const p = sm.parts[i];
-        const val = p.prices[col];
-        if (val !== null && val !== undefined) {
-          activeParts.push(p);
-        }
-      }
-
-      const activeChks = [];
-      for (let i = 0; i < sm.checkups.length; i++) {
-        const c = sm.checkups[i];
-        if (c.isSpan) activeChks.push({ isSpan: true, item: c });
-        else if (c.statuses[col]) activeChks.push({ isSpan: false, item: c, st: c.statuses[col] });
-      }
-
-      document.getElementById('mobPartsStat').textContent = activeParts.length + ' รายการ';
-      document.getElementById('mobChkStat').textContent = activeChks.length + ' รายการ';
-      document.getElementById('mobSelectedKm').textContent = fNum(ivs[col].km) + ' กม. / ' + ivs[col].mo + ' ด.';
-      document.getElementById('mobPartsCount').textContent = activeParts.length + ' รายการ';
-      document.getElementById('mobCheckupCount').textContent = activeChks.length + ' รายการ';
-
-      if (!activeParts.length) {
-        document.getElementById('mobPartsList').innerHTML =
-          '<div class="m-empty-parts">ไม่มีรายการเปลี่ยนอะไหล่ในระยะนี้</div>';
-      } else {
-        document.getElementById('mobPartsList').innerHTML = activeParts.map(function(part) {
-          const codeHtml = part.partCode
-            ? ('<span class="m-code-pill" onclick="copyPartCode(decodeURIComponent(\'' + encArg(part.partCode) + '\'))" title="แตะเพื่อคัดลอกเบอร์อะไหล่">' + esc(part.partCode) + '</span>')
-            : '';
-          return '<div class="m-part-row">' +
-            '<div class="m-part-info">' +
-              codeHtml +
-              '<div class="m-part-th">' + esc(part.nameTh || '-') + '</div>' +
-              (part.nameEn ? ('<div class="m-part-en">' + esc(part.nameEn) + '</div>') : '') +
-            '</div>' +
-            '<div class="m-part-right">' +
-              '<span class="m-part-qty">จำนวน ' + esc(part.qty || '1') + '</span>' +
-            '</div>' +
-          '</div>';
-        }).join('');
-      }
-
-      if (!activeChks.length) {
-        document.getElementById('mobCheckupList').innerHTML =
-          '<div class="m-empty-parts">ไม่มีรายการตรวจสอบเพิ่มเติมในระยะนี้</div>';
-      } else {
-        document.getElementById('mobCheckupList').innerHTML = activeChks.map(function(entry) {
-          const c = entry.item;
-          const chkTh = cleanCheckupNameTh(c.nameTh);
-          const chkEn = cleanCheckupNameEn(c.nameEn);
-          if (entry.isSpan) {
-            return '<div class="m-chk-span">' +
-              '<div class="m-part-th">' + esc(chkTh || '-') + '</div>' +
-              (chkEn ? ('<div class="m-part-en">' + esc(chkEn) + '</div>') : '') +
-              '<div class="m-chk-span-note">' + esc(cleanCheckupNameTh(c.spanTh) || cleanCheckupNameEn(c.spanEn) || '') + '</div>' +
-            '</div>';
-          }
-          const stCode = entry.st;
-          const stText = CHK_LABELS[stCode] ? (stCode + ' • ' + CHK_LABELS[stCode]) : stCode;
-          return '<div class="m-chk-row">' +
-            '<div class="m-part-info">' +
-              '<div class="m-part-th">' + esc(chkTh || '-') + '</div>' +
-              (chkEn ? ('<div class="m-part-en">' + esc(chkEn) + '</div>') : '') +
-            '</div>' +
-            '<span class="m-chk-badge chk-' + esc(stCode) + '">' + esc(stText) + '</span>' +
-          '</div>';
-        }).join('');
-      }
-
-      const remarks = getPartnerRemarks(sm);
-      document.getElementById('mobRemarksList').innerHTML = remarks.map(function(txt, i) {
-        return '<li>' + (i + 1) + '. ' + esc(txt) + '</li>';
-      }).join('');
-    }
-
-    /* --- OFFICIAL 1-PAGE A4 PARTNER SHEET (NO. | PART CODE | DESCRIPTION | QTY | • DOTS | CHECK-UP) --- */
-    function renderSheetInto(sheet, sm, activeHlCol) {
-      const brandObj = DB.brands.find(function(b) { return b.id === sm.brandId; });
-      const themeKey = detectBrandTheme(sm, brandObj);
-      const ivs = getSubIntervals(sm);
-      const colCnt = ivs.length;
-      const hlCol = (typeof activeHlCol === 'number') ? activeHlCol : -1;
-
-      sheet.setAttribute('data-brand', themeKey);
-
-      /* Adaptive density scaling for 1-page A4 fit */
-      const totalRows = sm.parts.length + sm.checkups.length;
-      sheet.classList.remove('dense', 'ultra-dense');
-      if (totalRows >= 30) sheet.classList.add('ultra-dense');
-      else if (totalRows >= 25) sheet.classList.add('dense');
-
-      const brandRightEl = sheet.querySelector('.sheet-brand-right');
-      const colGroupEl = sheet.querySelector('table.mt colgroup');
-      const headEl = sheet.querySelector('table.mt thead');
-      const bodyEl = sheet.querySelector('table.mt tbody');
-      const remarksEl = sheet.querySelector('.remarks-list');
-
-      if (brandRightEl) brandRightEl.innerHTML = '';
-
-      /* Dynamic Colgroup: No (3.4%) + Part Code (13.0%) + Desc (24.6%) + Qty (6.0%) + Intervals (53.0%) */
-      const kmW = (53.0 / colCnt).toFixed(2) + '%';
-      let colHtml = '<col style="width:3.4%" /><col style="width:13.0%" /><col style="width:24.6%" /><col style="width:6.0%" />';
-      for (let i = 0; i < colCnt; i++) colHtml += '<col style="width:' + kmW + '" />';
-      colGroupEl.innerHTML = colHtml;
-
-      /* Header Rows */
-      let kmHeadHtml = '', moHeadHtml = '';
-      for (let idx = 0; idx < colCnt; idx++) {
-        kmHeadHtml += '<th class="th-sub-band th-km-head ' + (hlCol === idx ? 'col-hl' : '') + '" onclick="toggleHighlightCol(' + idx + ')" title="คลิกเพื่อไฮไลต์ระยะ ' + fNum(ivs[idx].km) + ' กม.">' + fNum(ivs[idx].km) + '</th>';
-        moHeadHtml += '<th class="th-sub-band th-col-lbl ' + (hlCol === idx ? 'col-hl' : '') + '">' + ivs[idx].mo + '</th>';
-      }
-
-      headEl.innerHTML =
-        '<tr>' +
-          '<th colspan="4" rowspan="2" class="th-model-block sticky-sum">' + esc(sm.displayTitle || sm.name || '-') + '</th>' +
-          '<th colspan="' + colCnt + '" class="th-sub-band th-mileage-title">ระยะทาง (ก.ม.) / ระยะเวลา (เดือน) Mileage (k.m.) / Period (months)</th>' +
-        '</tr>' +
-        '<tr>' + kmHeadHtml + '</tr>' +
-        '<tr>' +
-          '<th class="th-sub-band th-col-lbl sticky-no">No.</th>' +
-          '<th class="th-sub-band th-col-lbl sticky-code">เบอร์อะไหล่</th>' +
-          '<th class="th-sub-band th-col-lbl sticky-desc">รายการ</th>' +
-          '<th class="th-sub-band th-col-lbl">จำนวนที่ใช้</th>' +
-          moHeadHtml +
-        '</tr>';
-
-      /* Parts Rows (Bullet • when active, Shaded #8497B0 when inactive) */
-      let bodyHtml = '';
-      for (let r = 0; r < sm.parts.length; r++) {
-        const p = sm.parts[r];
-        let cells = '';
-        for (let c = 0; c < colCnt; c++) {
-          const val = p.prices[c];
-          if (val === null || val === undefined) {
-            cells += '<td class="td-inactive"></td>';
-          } else {
-            cells += '<td class="td-dot ' + (hlCol === c ? 'td-hl' : '') + '">&#8226;</td>';
-          }
-        }
-        const codeClick = p.partCode
-          ? (' onclick="copyPartCode(decodeURIComponent(\'' + encArg(p.partCode) + '\'))" title="คลิกเพื่อคัดลอกเบอร์อะไหล่ ' + esc(p.partCode) + '"')
-          : '';
-        bodyHtml += '<tr>' +
-          '<td class="td-no sticky-no">' + (r + 1) + '</td>' +
-          '<td class="td-code sticky-code"' + codeClick + '>' + esc(p.partCode || '') + '</td>' +
-          '<td class="td-desc sticky-desc"><span class="item-th">' + esc(p.nameTh || '-') + '</span>' +
-            (p.nameEn ? ('<span class="item-en">' + esc(p.nameEn) + '</span>') : '') + '</td>' +
-          '<td class="td-qty">' + esc(p.qty || '1') + '</td>' +
-          cells + '</tr>';
-      }
-
-      /* Check-up Items Section */
-      bodyHtml +=
-        '<tr class="row-chk-header">' +
-          '<td colspan="4" class="sticky-sum"><span class="chk-header-text">รายการตรวจสอบ / Check-up items</span></td>' +
-          '<td colspan="' + colCnt + '"></td>' +
-        '</tr>';
-
-      for (let r = 0; r < sm.checkups.length; r++) {
-        const c = sm.checkups[r];
-        const rowCls = (r % 2 === 0) ? 'chk-row-stripe' : '';
-        const chkTh = cleanCheckupNameTh(c.nameTh);
-        const chkEn = cleanCheckupNameEn(c.nameEn);
-        const descText = chkEn ? (chkTh + ' / ' + chkEn) : (chkTh || '-');
-        let stCells = '';
-        if (c.isSpan) {
-          stCells = '<td colspan="' + colCnt + '" class="td-span-note">' +
-            '<span class="span-th">' + esc(c.spanTh || '') + '</span>' +
-            (c.spanEn ? ('<span class="span-en">' + esc(c.spanEn) + '</span>') : '') +
-          '</td>';
-        } else {
-          for (let k = 0; k < colCnt; k++) {
-            const st = c.statuses[k] || '';
-            stCells += '<td class="td-chk-val' + (hlCol === k ? ' td-hl' : '') + '">' + esc(st) + '</td>';
-          }
-        }
-        bodyHtml += '<tr class="' + rowCls + '">' +
-          '<td class="td-chk-no sticky-no">' + (r + 1) + '</td>' +
-          '<td colspan="3" class="td-chk-desc sticky-chk-desc" title="' + esc(descText) + '">' + esc(descText) + '</td>' +
-          stCells + '</tr>';
-      }
-
-      bodyEl.innerHTML = bodyHtml;
-
-      const remarks = getPartnerRemarks(sm);
-      remarksEl.innerHTML = remarks.map(function(txt, i) {
-        return '<li>' + (i + 1) + '. ' + esc(txt) + '</li>';
-      }).join('');
-    }
-
-    function renderTableSheet(sm) {
-      renderSheetInto(document.getElementById('a4Sheet'), sm, highlightCol);
-    }
-
-    /* =========================================================================
-       9. 1-CLICK A4 PORTRAIT PDF ENGINE (SINGLE MODEL & BULK ALL MODELS)
-       ========================================================================= */
-    let pdfRenderSeq = 0;
-
-    function sanitizeFilenamePart(str) {
-      return String(str || 'Model')
-        .replace(/[^a-zA-Z0-9ก-๙_-]+/g, '_')
-        .replace(/^_+|_+$/g, '') || 'Model';
-    }
-
-    function addCanvasAsA4Page(pdf, canvas, isFirstPage, useJpeg) {
-      if (!isFirstPage) pdf.addPage('a4', 'portrait');
-      const imgType = useJpeg ? 'JPEG' : 'PNG';
-      const imgData = useJpeg ? canvas.toDataURL('image/jpeg', 0.94) : canvas.toDataURL('image/png');
-      const margin = 5;
-      const availW = 210 - margin * 2;
-      const availH = 297 - margin * 2;
-      const ratio = Math.min(availW / canvas.width, availH / canvas.height);
-      const drawW = canvas.width * ratio;
-      const drawH = canvas.height * ratio;
-      const offsetX = margin + (availW - drawW) / 2;
-      const offsetY = margin;
-      pdf.addImage(imgData, imgType, offsetX, offsetY, drawW, drawH, undefined, 'FAST');
-    }
-
-    async function renderModelToCanvas(sm, scaleVal) {
-      pdfRenderSeq++;
-      const seqTag = '_pdf_' + pdfRenderSeq;
-      const origSheet = document.getElementById('a4Sheet');
-      const sandbox = document.createElement('div');
-      sandbox.className = 'pdf-render-sandbox';
-
-      const clone = origSheet.cloneNode(true);
-      clone.removeAttribute('id');
-      clone.querySelectorAll('[id]').forEach(function(n) { n.removeAttribute('id'); });
-
-      /* Render the target sub-model freshly into the off-screen clone (no screen flicker, no highlight) */
-      renderSheetInto(clone, sm, -1);
-
-      /* Rename SVG gradient IDs uniquely inside clone to avoid DOM ID collisions */
-      clone.querySelectorAll('linearGradient[id], radialGradient[id]').forEach(function(grad) {
-        const oldId = grad.getAttribute('id');
-        const newId = oldId + seqTag;
-        grad.setAttribute('id', newId);
-        clone.querySelectorAll('[fill], [stroke]').forEach(function(node) {
-          const f = node.getAttribute('fill');
-          const s = node.getAttribute('stroke');
-          if (f && f.indexOf('url(#' + oldId + ')') !== -1) node.setAttribute('fill', f.replace('url(#' + oldId + ')', 'url(#' + newId + ')'));
-          if (s && s.indexOf('url(#' + oldId + ')') !== -1) node.setAttribute('stroke', s.replace('url(#' + oldId + ')', 'url(#' + newId + ')'));
-        });
-      });
-
-      sandbox.appendChild(clone);
-      document.body.appendChild(sandbox);
-
-      try {
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
-        }
-        await new Promise(function(resolve) { setTimeout(resolve, 60); });
-
-        /* Bake computed colors & borders inline so html2canvas renders 100% of CSS theme variables */
-        const bakeList = [clone].concat(Array.from(clone.querySelectorAll('div, table, thead, tbody, tr, th, td, span, ul, li')));
-        bakeList.forEach(function(el) {
-          const cs = window.getComputedStyle(el);
-          if (cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') {
-            el.style.backgroundColor = cs.backgroundColor;
-          }
-          if (cs.color) {
-            el.style.color = cs.color;
-          }
-          ['Top', 'Right', 'Bottom', 'Left'].forEach(function(side) {
-            const w = cs['border' + side + 'Width'];
-            const st = cs['border' + side + 'Style'];
-            const col = cs['border' + side + 'Color'];
-            if (st && st !== 'none' && w && w !== '0px') {
-              el.style['border' + side + 'Width'] = w;
-              el.style['border' + side + 'Style'] = st;
-              el.style['border' + side + 'Color'] = col;
-            }
-          });
-        });
-
-        /* Lock explicit SVG pixel dimensions & resolved currentColor for html2canvas */
-        clone.querySelectorAll('svg').forEach(function(svg) {
-          const rect = svg.getBoundingClientRect();
-          const cs = window.getComputedStyle(svg);
-          if (rect.width > 0 && rect.height > 0) {
-            svg.setAttribute('width', Math.round(rect.width));
-            svg.setAttribute('height', Math.round(rect.height));
-          }
-          if (cs.color) {
-            svg.style.color = cs.color;
-            svg.querySelectorAll('[fill="currentColor"]').forEach(function(n) { n.setAttribute('fill', cs.color); });
-            svg.querySelectorAll('[stroke="currentColor"]').forEach(function(n) { n.setAttribute('stroke', cs.color); });
-          }
-        });
-
-        const exportW = clone.offsetWidth || 1040;
-        const exportH = clone.offsetHeight || 1400;
-
-        return await html2canvas(clone, {
-          scale: scaleVal || 2,
-          useCORS: true,
-          backgroundColor: '#FFFFFF',
-          scrollX: 0,
-          scrollY: 0,
-          width: exportW,
-          height: exportH,
-          windowWidth: 1060,
-          windowHeight: exportH + 40
-        });
-      } finally {
-        sandbox.remove();
-      }
-    }
-
-    async function downloadPdf() {
-      const btn = document.getElementById('btnDownloadPdf');
-      const sm = getVisibleSubModels().find(function(s) { return s.id === activeSubModelId; });
-      if (!sm) return;
-
-      if (typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) {
-        showToast('กำลังเปิดหน้าต่างพิมพ์ PDF...');
-        window.print();
-        return;
-      }
-
-      const origHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = '<span class="spinner"></span><span>กำลังสร้าง PDF...</span>';
-
-      try {
-        const canvas = await renderModelToCanvas(sm, 2);
-        const jsPDF = window.jspdf.jsPDF;
-        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-        addCanvasAsA4Page(pdf, canvas, true, false);
-        pdf.save('GWM_Partner_Maintenance_' + sanitizeFilenamePart(sm.displayTitle || sm.name) + '.pdf');
-        showToast('ดาวน์โหลดไฟล์ PDF เรียบร้อยแล้ว');
-      } catch (err) {
-        showToast('สร้างไฟล์ PDF ไม่สำเร็จ กำลังเปิดหน้าต่างพิมพ์...');
-        window.print();
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = origHtml;
-      }
-    }
-
-    /* --- BULK DOWNLOAD ALL MODELS --- */
-    let bulkRunning = false;
-    let bulkAborted = false;
-    let bulkFormat = 'merged';
-
-    function getOrderedVisibleSubModels(brandFilter) {
-      const visible = getVisibleSubModels();
-      const brandRank = {};
-      const modelRank = {};
-      (DB.brands || []).forEach(function(b, idx) { brandRank[b.id] = idx; });
-      (DB.models || []).forEach(function(m, idx) { modelRank[m.id] = idx; });
-
-      const filtered = (!brandFilter || brandFilter === 'all')
-        ? visible.slice()
-        : visible.filter(function(s) { return s.brandId === brandFilter; });
-
-      filtered.sort(function(a, b) {
-        const ba = brandRank[a.brandId] !== undefined ? brandRank[a.brandId] : 999;
-        const bb = brandRank[b.brandId] !== undefined ? brandRank[b.brandId] : 999;
-        if (ba !== bb) return ba - bb;
-        const ma = modelRank[a.modelId] !== undefined ? modelRank[a.modelId] : 999;
-        const mb = modelRank[b.modelId] !== undefined ? modelRank[b.modelId] : 999;
-        if (ma !== mb) return ma - mb;
-        return String(a.displayTitle || a.name || '').localeCompare(String(b.displayTitle || b.name || ''));
-      });
-      return filtered;
-    }
-
-    function selectBulkFormat(fmt) {
-      if (bulkRunning) return;
-      bulkFormat = fmt;
-      document.getElementById('lblFmtMerged').classList.toggle('active', fmt === 'merged');
-      document.getElementById('lblFmtZip').classList.toggle('active', fmt === 'zip');
-      const radios = document.querySelectorAll('input[name="bulkFormat"]');
-      radios.forEach(function(r) { r.checked = (r.value === fmt); });
-      updateBulkModalSummary();
-    }
-
-    function openBulkDownloadModal() {
-      const visible = getVisibleSubModels();
-      if (!visible.length) {
-        showToast('ยังไม่มีรุ่นรถที่เผยแพร่สำหรับดาวน์โหลด');
-        return;
-      }
-
-      const sel = document.getElementById('bulkScopeSelect');
-      let opts = '<option value="all">ทั้งหมดทุกรุ่น (All Models — ' + visible.length + ' รุ่น)</option>';
-      (DB.brands || []).forEach(function(b) {
-        const cnt = visible.filter(function(s) { return s.brandId === b.id; }).length;
-        if (cnt > 0) {
-          opts += '<option value="' + esc(b.id) + '">เฉพาะแบรนด์ ' + esc(b.name) + ' (' + cnt + ' รุ่น)</option>';
-        }
-      });
-      sel.innerHTML = opts;
-      sel.value = 'all';
-
-      selectBulkFormat('merged');
-      document.getElementById('bulkProgressBox').classList.add('hidden');
-      document.getElementById('btnBulkStart').disabled = false;
-      document.getElementById('btnBulkCancel').textContent = 'ปิด';
-      document.getElementById('btnBulkCloseX').disabled = false;
-      document.getElementById('bulkScopeSelect').disabled = false;
-      updateBulkModalSummary();
-
-      document.getElementById('bulkPdfModal').classList.add('open');
-    }
-
-    function closeBulkDownloadModal() {
-      if (bulkRunning) return;
-      document.getElementById('bulkPdfModal').classList.remove('open');
-    }
-
-    function onBulkCancelClick() {
-      if (bulkRunning) {
-        bulkAborted = true;
-        document.getElementById('bulkProgTitle').textContent = 'กำลังยกเลิก...';
-        document.getElementById('btnBulkCancel').disabled = true;
-      } else {
-        closeBulkDownloadModal();
-      }
-    }
-
-    function updateBulkModalSummary() {
-      const scope = document.getElementById('bulkScopeSelect').value;
-      const list = getOrderedVisibleSubModels(scope);
-      const label = (bulkFormat === 'zip')
-        ? ('ดาวน์โหลด ZIP (' + list.length + ' ไฟล์)')
-        : ('ดาวน์โหลด PDF (' + list.length + ' หน้า)');
-      document.getElementById('btnBulkStartText').textContent = label;
-    }
-
-    async function startBulkDownload() {
-      if (bulkRunning) return;
-      if (typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) {
-        showToast('ไม่พบไลบรารีสร้าง PDF (กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต)');
-        return;
-      }
-      if (bulkFormat === 'zip' && typeof JSZip === 'undefined') {
-        showToast('ไม่พบไลบรารี ZIP กรุณาเลือกรูปแบบ "รวมเป็น 1 ไฟล์ PDF" แทน');
-        return;
-      }
-
-      const scope = document.getElementById('bulkScopeSelect').value;
-      const models = getOrderedVisibleSubModels(scope);
-      if (!models.length) {
-        showToast('ไม่พบรุ่นรถในกลุ่มที่เลือก');
-        return;
-      }
-
-      bulkRunning = true;
-      bulkAborted = false;
-
-      const startBtn = document.getElementById('btnBulkStart');
-      const cancelBtn = document.getElementById('btnBulkCancel');
-      const closeX = document.getElementById('btnBulkCloseX');
-      const scopeSel = document.getElementById('bulkScopeSelect');
-      const progBox = document.getElementById('bulkProgressBox');
-      const progTitle = document.getElementById('bulkProgTitle');
-      const progPct = document.getElementById('bulkProgPct');
-      const progBar = document.getElementById('bulkProgBar');
-      const progSub = document.getElementById('bulkProgSub');
-
-      startBtn.disabled = true;
-      closeX.disabled = true;
-      scopeSel.disabled = true;
-      cancelBtn.disabled = false;
-      cancelBtn.textContent = 'ยกเลิก';
-      progBox.classList.remove('hidden');
-      progBar.style.width = '0%';
-      progPct.textContent = '0%';
-      progTitle.textContent = 'กำลังเริ่มสร้างไฟล์...';
-      progSub.textContent = 'ทั้งหมด ' + models.length + ' รุ่น';
-
-      const jsPDF = window.jspdf.jsPDF;
-      const scaleVal = models.length > 12 ? 1.8 : 2;
-      const scopeName = (scope === 'all')
-        ? 'All_Models'
-        : sanitizeFilenamePart((DB.brands.find(function(b) { return b.id === scope; }) || { name: scope }).name) + '_All';
-
-      try {
-        if (bulkFormat === 'merged') {
-          const mergedPdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-          for (let i = 0; i < models.length; i++) {
-            if (bulkAborted) break;
-            const sm = models[i];
-            const modelName = sm.displayTitle || sm.name || ('Model ' + (i + 1));
-            const pct = Math.round((i / models.length) * 100);
-            progTitle.textContent = 'กำลังสร้างหน้า ' + (i + 1) + ' / ' + models.length;
-            progPct.textContent = pct + '%';
-            progBar.style.width = pct + '%';
-            progSub.textContent = modelName;
-
-            const canvas = await renderModelToCanvas(sm, scaleVal);
-            if (bulkAborted) break;
-            addCanvasAsA4Page(mergedPdf, canvas, i === 0, true);
-            await new Promise(function(resolve) { setTimeout(resolve, 25); });
-          }
-
-          if (!bulkAborted) {
-            progTitle.textContent = 'กำลังบันทึกไฟล์ PDF...';
-            progPct.textContent = '100%';
-            progBar.style.width = '100%';
-            progSub.textContent = 'GWM_Partner_Maintenance_' + scopeName + '.pdf';
-            await new Promise(function(resolve) { setTimeout(resolve, 40); });
-            mergedPdf.save('GWM_Partner_Maintenance_' + scopeName + '.pdf');
-            showToast('ดาวน์โหลด PDF ครบทั้ง ' + models.length + ' รุ่นเรียบร้อยแล้ว');
-          } else {
-            showToast('ยกเลิกการดาวน์โหลดแล้ว');
-          }
-        } else {
-          const zip = new JSZip();
-          const usedNames = {};
-          for (let i = 0; i < models.length; i++) {
-            if (bulkAborted) break;
-            const sm = models[i];
-            const modelName = sm.displayTitle || sm.name || ('Model ' + (i + 1));
-            const pct = Math.round((i / models.length) * 95);
-            progTitle.textContent = 'กำลังสร้างไฟล์ ' + (i + 1) + ' / ' + models.length;
-            progPct.textContent = pct + '%';
-            progBar.style.width = pct + '%';
-            progSub.textContent = modelName;
-
-            const canvas = await renderModelToCanvas(sm, scaleVal);
-            if (bulkAborted) break;
-
-            const singlePdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-            addCanvasAsA4Page(singlePdf, canvas, true, true);
-            const pdfBlob = singlePdf.output('blob');
-
-            const prefix = String(i + 1).padStart(2, '0') + '_';
-            let base = prefix + 'GWM_Partner_Maintenance_' + sanitizeFilenamePart(modelName);
-            if (usedNames[base]) {
-              usedNames[base]++;
-              base += '_' + usedNames[base];
-            } else {
-              usedNames[base] = 1;
-            }
-            zip.file(base + '.pdf', pdfBlob);
-            await new Promise(function(resolve) { setTimeout(resolve, 25); });
-          }
-
-          if (!bulkAborted) {
-            progTitle.textContent = 'กำลังบีบอัดไฟล์ ZIP...';
-            progPct.textContent = '98%';
-            progBar.style.width = '98%';
-            progSub.textContent = 'GWM_Partner_Maintenance_' + scopeName + '.zip';
-
-            const zipBlob = await zip.generateAsync({ type: 'blob' });
-            const url = URL.createObjectURL(zipBlob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'GWM_Partner_Maintenance_' + scopeName + '.zip';
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(function() { URL.revokeObjectURL(url); }, 3000);
-
-            progPct.textContent = '100%';
-            progBar.style.width = '100%';
-            showToast('ดาวน์โหลดไฟล์ ZIP ครบทั้ง ' + models.length + ' รุ่นเรียบร้อยแล้ว');
-          } else {
-            showToast('ยกเลิกการดาวน์โหลดแล้ว');
-          }
-        }
-      } catch (err) {
-        showToast('เกิดข้อผิดพลาดระหว่างสร้างไฟล์: ' + (err && err.message ? err.message : 'ไม่ทราบสาเหตุ'));
-      } finally {
-        bulkRunning = false;
-        bulkAborted = false;
-        startBtn.disabled = false;
-        closeX.disabled = false;
-        scopeSel.disabled = false;
-        cancelBtn.disabled = false;
-        cancelBtn.textContent = 'ปิด';
-        if (document.getElementById('bulkPdfModal').classList.contains('open')) {
-          setTimeout(function() {
-            if (!bulkRunning) closeBulkDownloadModal();
-          }, 500);
-        }
-      }
-    }
-
-    /* =========================================================================
-       10. NAVIGATION, SHARE LINK & BOOTSTRAP
-       ========================================================================= */
-    function goHome() {
-      activeSubModelId = null;
-      highlightCol = -1;
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.delete('submodel');
-        window.history.replaceState({}, '', url.toString());
-      } catch (e) {}
-
-      document.getElementById('viewTable').classList.add('hidden');
-      document.getElementById('tableControls').classList.add('hidden');
-      document.getElementById('viewLanding').classList.remove('hidden');
-      renderLanding();
-    }
-
-    function copyShareLink() {
-      const link = window.location.href;
-      const ta = document.createElement('textarea');
-      ta.value = link;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('คัดลอกลิงก์รุ่นรถนี้เรียบร้อย');
-      } catch (e) {
-        showToast('ไม่สามารถคัดลอกอัตโนมัติได้');
-      }
-      ta.remove();
-    }
-
-    function renderCurrentView() {
-      const visible = getVisibleSubModels();
-      if (activeSubModelId && visible.some(function(s) { return s.id === activeSubModelId; })) {
-        openSubModel(activeSubModelId, true);
-      } else {
-        goHome();
-      }
-    }
-
-    window.addEventListener('storage', function(ev) {
-      if (ev.key === DB_KEY && ev.newValue) {
-        try {
-          DB = normalizeDB(JSON.parse(ev.newValue));
-          renderCurrentView();
-        } catch (e) {}
-      }
-    });
-
-    function bootApp() {
-      if (booted) return;
-      booted = true;
-      try {
-        const cached = localStorage.getItem(DB_KEY);
-        DB = cached ? normalizeDB(JSON.parse(cached)) : createDefaultDB();
-      } catch (e) {
-        DB = createDefaultDB();
-      }
-
+    async function initPortalSelector() {
+      /* Support direct shortcut ?mode=partner or ?mode=customer */
       try {
         const params = new URLSearchParams(window.location.search);
-        const paramSub = params.get('submodel');
-        if (paramSub) activeSubModelId = paramSub;
+        const mode = (params.get('mode') || '').toLowerCase();
+        if (mode === 'partner' || mode === 'customer') {
+          openPortal(null, mode);
+          return;
+        }
       } catch (e) {}
 
-      renderCurrentView();
-      pullRemoteData(true);
+      /* Pre-resolve hrefs on HTTP(S) so right-click / open-in-new-tab also works cleanly */
+      if (window.location.protocol !== 'file:') {
+        resolveTargetPath('partner').then(function(u) {
+          document.getElementById('cardPartner').setAttribute('href', u);
+        });
+        resolveTargetPath('customer').then(function(u) {
+          document.getElementById('cardCustomer').setAttribute('href', u);
+        });
+      }
+
+      /* Read cached info first */
+      try {
+        const cached = localStorage.getItem(DB_KEY);
+        if (cached) applyStatusMeta(JSON.parse(cached));
+      } catch (e) {}
+
+      /* Background warm-up fetch so model count & date stay fresh */
+      try {
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const t = ctrl ? setTimeout(function() { ctrl.abort(); }, 10000) : null;
+        const res = await fetch(REMOTE_PULL_URL, ctrl ? { method: 'GET', mode: 'cors', signal: ctrl.signal } : { method: 'GET', mode: 'cors' });
+        if (t) clearTimeout(t);
+        if (!res.ok) return;
+        const decoded = decodePayload(await res.text());
+        if (decoded && decoded.subModels) {
+          applyStatusMeta(decoded);
+        }
+      } catch (e) {}
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', bootApp);
+      document.addEventListener('DOMContentLoaded', initPortalSelector);
     } else {
-      bootApp();
+      initPortalSelector();
     }
   </script>
 </body>
