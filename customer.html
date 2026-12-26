@@ -50,6 +50,67 @@
       font-weight: 600;
     }
 
+    /* Internal Use Only Confidentiality Banner */
+    .confidential-bar {
+      background: #FEF2F2;
+      border-bottom: 1px solid #FECACA;
+      color: #991B1B;
+      padding: 7px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.4;
+    }
+    .confidential-bar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .confidential-tag {
+      display: inline-flex;
+      align-items: center;
+      background: #991B1B;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .sheet-confidential {
+      margin-top: 5px;
+      padding-top: 4px;
+      border-top: 1px dashed #FCA5A5;
+      font-size: 8.6px;
+      font-weight: 700;
+      font-style: italic;
+      color: #991B1B;
+      line-height: 1.35;
+    }
+    .a4-sheet.ultra-dense .sheet-confidential {
+      margin-top: 3px;
+      padding-top: 3px;
+      font-size: 8px;
+      line-height: 1.28;
+    }
+    .m-confidential {
+      margin: 0 14px 12px;
+      padding: 8px 10px;
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #991B1B;
+      line-height: 1.4;
+    }
+
     /* =========================================================================
        2. PER-BRAND / PER-MODEL VISUAL THEME ENGINE (DATA-BRAND)
        ========================================================================= */
@@ -837,7 +898,17 @@
       font-weight: 600;
       color: #111827;
       background: #FFFFFF;
+      line-height: 1.22;
       white-space: nowrap;
+    }
+    .qty-main { display: block; }
+    .qty-vol {
+      display: block;
+      font-size: 8.6px;
+      font-weight: 600;
+      color: #4B5563;
+      line-height: 1.18;
+      margin-top: 1px;
     }
     .td-price {
       text-align: right;
@@ -964,6 +1035,7 @@
     .a4-sheet.dense .td-desc { padding: 2.6px 7px !important; }
     .a4-sheet.dense .item-th { font-size: 9.6px; line-height: 1.2; }
     .a4-sheet.dense .item-en { font-size: 8.4px; line-height: 1.15; }
+    .a4-sheet.dense .qty-vol { font-size: 8px; }
     .a4-sheet.dense .td-chk-desc { padding: 2.2px 8px !important; font-size: 9.2px; }
     .a4-sheet.dense .td-chk-no,
     .a4-sheet.dense .td-chk-val { padding: 2.2px 2px !important; font-size: 9.2px; }
@@ -974,6 +1046,7 @@
     .a4-sheet.ultra-dense .td-desc { padding: 2px 7px !important; }
     .a4-sheet.ultra-dense .item-th { font-size: 9.2px; line-height: 1.16; }
     .a4-sheet.ultra-dense .item-en { font-size: 8px; line-height: 1.12; margin-top: 0; }
+    .a4-sheet.ultra-dense .qty-vol { font-size: 7.6px; margin-top: 0; }
     .a4-sheet.ultra-dense .td-price,
     .a4-sheet.ultra-dense .td-qty,
     .a4-sheet.ultra-dense .td-no { font-size: 9.3px; }
@@ -1059,6 +1132,7 @@
       .topbar-controls .lbl-hide-mob { display: none; }
       .topbar-controls .quick-select { flex: 1; min-width: 0; max-width: none; height: 34px; padding: 4px 8px; font-size: 12px; }
 
+      .confidential-bar { padding: 6px 10px; font-size: 11px; }
       .landing-wrap { padding: 20px 12px 44px; }
       .hero { margin-bottom: 18px; }
       .hero h1 { font-size: 20px; }
@@ -1209,7 +1283,7 @@
       .m-part-info { min-width: 0; flex: 1; }
       .m-part-th { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
       .m-part-en { font-size: 11px; color: var(--text-muted); line-height: 1.25; margin-top: 1px; }
-      .m-part-right { text-align: right; flex-shrink: 0; }
+      .m-part-right { text-align: right; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; }
       .m-part-price { font-family: 'Inter', var(--font); font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; }
       .m-part-qty {
         display: inline-block;
@@ -1218,6 +1292,18 @@
         font-weight: 600;
         background: #F3F4F6;
         color: #4B5563;
+        padding: 1px 7px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .m-part-vol {
+        display: inline-block;
+        margin-top: 3px;
+        font-size: 10.5px;
+        font-weight: 600;
+        background: #EFF6FF;
+        color: #1D4ED8;
+        border: 1px solid #BFDBFE;
         padding: 1px 7px;
         border-radius: 999px;
         white-space: nowrap;
@@ -1342,7 +1428,7 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .no-print, .topbar, .toast, .err-banner, .mobile-mode-bar, .mobile-card-view, .mobile-swipe-hint, .bulk-backdrop {
+      .no-print, .topbar, .confidential-bar, .toast, .err-banner, .mobile-mode-bar, .mobile-card-view, .mobile-swipe-hint, .bulk-backdrop {
         display: none !important;
       }
       .a4-sheet-wrap { display: block !important; }
@@ -1409,18 +1495,25 @@
           <select id="quickSubModelSelect" class="quick-select" onchange="openSubModel(this.value)"></select>
         </div>
         <div class="ctrl-right">
-          <button class="btn" type="button" onclick="copyShareLink()" title="คัดลอกลิงก์">🔗<span class="lbl-hide-mob"> คัดลอกลิงก์</span></button>
           <button id="btnDownloadPdf" class="btn btn-red" type="button" onclick="downloadPdf()" title="ดาวน์โหลด PDF (1 หน้า A4)">
             <span>⬇</span><span>ดาวน์โหลด PDF<span class="lbl-hide-mob"> (1 หน้า A4)</span></span>
           </button>
           <button id="btnDownloadAllTop" class="btn btn-dark" type="button" onclick="openBulkDownloadModal()" title="ดาวน์โหลด PDF ทุกรุ่น (All Models)">
-            <span>📦</span><span>ทุกรุ่น<span class="lbl-hide-mob"> (All)</span></span>
+            <span>ทุกรุ่น<span class="lbl-hide-mob"> (All)</span></span>
           </button>
           <button class="btn" type="button" onclick="window.print()" title="พิมพ์">🖨<span class="lbl-hide-mob"> พิมพ์</span></button>
         </div>
       </div>
     </div>
   </header>
+
+  <!-- INTERNAL USE ONLY CONFIDENTIALITY BANNER -->
+  <div class="confidential-bar no-print" role="note" aria-label="ข้อความแจ้งเตือนการใช้ภายใน">
+    <div class="confidential-bar-inner">
+      <span class="confidential-tag">Internal Use Only</span>
+      <span>สำหรับใช้ภายในเท่านั้น — ห้ามมิให้นำไปเผยแพร่ ส่งต่อ หรือแจกจ่ายแก่บุคคลภายนอกและช่องทางสาธารณะทุกกรณี</span>
+    </div>
+  </div>
 
   <!-- VIEW 1: 3-STEP VEHICLE SELECTOR -->
   <section id="viewLanding" class="landing-wrap no-print">
@@ -1525,6 +1618,7 @@
       <div class="m-sec-card">
         <div class="m-sec-head"><span>Remarks :</span></div>
         <ul id="mobRemarksList" class="m-rem-list"></ul>
+        <div class="m-confidential">สำหรับใช้ภายในเท่านั้น (Internal Use Only) : ห้ามมิให้นำไปเผยแพร่ ส่งต่อ หรือแจกจ่ายแก่บุคคลภายนอกและช่องทางสาธารณะทุกกรณี</div>
       </div>
     </div>
 
@@ -1563,6 +1657,7 @@
           <div class="sheet-remarks">
             <div class="remarks-title">Remarks :</div>
             <ul id="remarksList" class="remarks-list"></ul>
+            <div class="sheet-confidential">สำหรับใช้ภายในเท่านั้น (Internal Use Only) : ห้ามมิให้นำไปเผยแพร่ ส่งต่อ หรือแจกจ่ายแก่บุคคลภายนอกและช่องทางสาธารณะทุกกรณี</div>
           </div>
         </div>
       </div>
@@ -2033,6 +2128,7 @@
               nameTh: p.nameTh || '',
               nameEn: p.nameEn || '',
               qty: qtyText,
+              volumeText: String(p.volumeText || '').trim(),
               prices: Array.from({ length: ivCnt }, function(_, i) {
                 const v = p.prices ? p.prices[i] : null;
                 return (v !== null && v !== undefined && v !== '') ? pNum(v) : null;
@@ -2342,6 +2438,7 @@
             '<div class="m-part-right">' +
               '<div class="m-part-price">' + fNum(item.price) + ' ฿</div>' +
               '<span class="m-part-qty">จำนวน ' + esc(item.part.qty || '1') + '</span>' +
+              (item.part.volumeText ? ('<span class="m-part-vol">' + esc(item.part.volumeText) + '</span>') : '') +
             '</div>' +
           '</div>';
         }).join('');
@@ -2460,7 +2557,8 @@
           '<td class="td-no sticky-no">' + (r + 1) + '</td>' +
           '<td class="td-desc sticky-desc"><span class="item-th">' + esc(p.nameTh || '-') + '</span>' +
             (p.nameEn ? ('<span class="item-en">' + esc(p.nameEn) + '</span>') : '') + '</td>' +
-          '<td class="td-qty">' + esc(p.qty || '1') + '</td>' +
+          '<td class="td-qty"><span class="qty-main">' + esc(p.qty || '1') + '</span>' +
+            (p.volumeText ? ('<span class="qty-vol">' + esc(p.volumeText) + '</span>') : '') + '</td>' +
           cells + '</tr>';
       }
 
